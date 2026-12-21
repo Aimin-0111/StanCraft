@@ -1,0 +1,10 @@
+# local editor and tool settings
+.claude/
+.vscode/
+.idea/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# exported packs lying around (put published ones in downloads/ or a GitHub release)
+/*.mrpack

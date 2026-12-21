@@ -1,0 +1,51 @@
+[
+  {
+    "title": { "fr": "Respect", "en": "Be respectful" },
+    "text": {
+      "fr": "Pas d'insultes, de harcèlement ni de propos discriminatoires, dans le jeu comme sur Discord.",
+      "en": "No insults, harassment or discrimination, in game or on Discord."
+    }
+  },
+  {
+    "title": { "fr": "Pas de grief ni de vol", "en": "No griefing or stealing" },
+    "text": {
+      "fr": "Ne casse pas, ne modifie pas et ne vide pas les constructions ou les coffres des autres sans leur accord.",
+      "en": "Don't break, change or empty other people's builds or chests without asking."
+    }
+  },
+  {
+    "title": { "fr": "Pas de triche", "en": "No cheating" },
+    "text": {
+      "fr": "Pas de clients modifiés, de x-ray ni d'exploits. Seuls les mods du modpack (et les shaders) sont permis.",
+      "en": "No hacked clients, x-ray or exploits. Only the modpack's mods (and shaders) are allowed."
+    }
+  },
+  {
+    "title": { "fr": "Ménage le serveur", "en": "Go easy on the server" },
+    "text": {
+      "fr": "Pas de machines à lag, de fermes géantes à entités ni de chargement de chunks inutile.",
+      "en": "No lag machines, huge entity farms or needless chunk loading."
+    }
+  },
+  {
+    "title": { "fr": "Construis à distance", "en": "Give each other space" },
+    "text": {
+      "fr": "Demande avant de t'installer juste à côté de la base de quelqu'un.",
+      "en": "Ask before settling right next to someone else's base."
+    }
+  },
+  {
+    "title": { "fr": "Garde le serveur entre nous", "en": "Keep the server between us" },
+    "text": {
+      "fr": "Ne publie pas l'adresse sur des sites publics. Pour inviter quelqu'un, passe par Discord.",
+      "en": "Don't post the address on public sites. To invite someone, go through Discord."
+    }
+  },
+  {
+    "title": { "fr": "Un problème ?", "en": "Something wrong?" },
+    "text": {
+      "fr": "Signale-le aux admins sur Discord plutôt que de régler ça toi-même.",
+      "en": "Tell the admins on Discord instead of sorting it out yourself."
+    }
+  }
+]

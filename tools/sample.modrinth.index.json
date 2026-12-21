@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "0.1.0",
+  "name": "StanCraft Pack",
+  "summary": "SAMPLE ONLY: a made-up index used to build the placeholder mod list. Hashes and version ids are fake.",
+  "files": [
+    { "path": "mods/sodium.jar", "env": { "client": "required", "server": "unsupported" }, "downloads": ["https://cdn.modrinth.com/data/AANobbMI/versions/00000000/sodium.jar"], "fileSize": 1 },
+    { "path": "mods/iris.jar", "env": { "client": "required", "server": "unsupported" }, "downloads": ["https://cdn.modrinth.com/data/YL57xq9U/versions/00000000/iris.jar"], "fileSize": 1 },
+    { "path": "mods/modernfix.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/nmDcB62a/versions/00000000/modernfix.jar"], "fileSize": 1 },
+    { "path": "mods/ferritecore.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/uXXizFIs/versions/00000000/ferritecore.jar"], "fileSize": 1 },
+    { "path": "mods/jei.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/u6dRKJwZ/versions/00000000/jei.jar"], "fileSize": 1 },
+    { "path": "mods/jade.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/nvQzSEkH/versions/00000000/jade.jar"], "fileSize": 1 },
+    { "path": "mods/appleskin.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/EsAfCjCV/versions/00000000/appleskin.jar"], "fileSize": 1 },
+    { "path": "mods/xaeros-minimap.jar", "env": { "client": "required", "server": "unsupported" }, "downloads": ["https://cdn.modrinth.com/data/1bokaNcj/versions/00000000/xaeros-minimap.jar"], "fileSize": 1 },
+    { "path": "mods/create.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/LNytGWDc/versions/00000000/create.jar"], "fileSize": 1 },
+    { "path": "mods/farmersdelight.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/R2OftAxM/versions/00000000/farmersdelight.jar"], "fileSize": 1 },
+    { "path": "mods/supplementaries.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/fFEIiSDQ/versions/00000000/supplementaries.jar"], "fileSize": 1 },
+    { "path": "mods/waystones.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/LOpKHB2A/versions/00000000/waystones.jar"], "fileSize": 1 },
+    { "path": "mods/sophisticatedbackpacks.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/TyCTlI4b/versions/00000000/sophisticatedbackpacks.jar"], "fileSize": 1 },
+    { "path": "mods/artifacts.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/P0Mu4wcQ/versions/00000000/artifacts.jar"], "fileSize": 1 },
+    { "path": "mods/irons_spellbooks.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/s4OWxYQQ/versions/00000000/irons_spellbooks.jar"], "fileSize": 1 },
+    { "path": "mods/yungs-better-dungeons.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/o1C1Dkj5/versions/00000000/yungs-better-dungeons.jar"], "fileSize": 1 },
+    { "path": "mods/terralith.jar", "env": { "client": "required", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/8oi3bsk5/versions/00000000/terralith.jar"], "fileSize": 1 },
+    { "path": "mods/chunky.jar", "env": { "client": "unsupported", "server": "required" }, "downloads": ["https://cdn.modrinth.com/data/fALzjamp/versions/00000000/chunky.jar"], "fileSize": 1 }
+  ],
+  "dependencies": { "minecraft": "1.21.1", "neoforge": "21.1.77" }
+}

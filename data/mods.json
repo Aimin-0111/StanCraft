@@ -1,0 +1,269 @@
+{
+  "placeholder": true,
+  "generated": "2026-12-21",
+  "pack": {
+    "name": "StanCraft Pack",
+    "version": "0.1.0",
+    "minecraft": "1.21.1",
+    "loader": "neoforge",
+    "loaderVersion": "21.1.77"
+  },
+  "mods": [
+    {
+      "id": "EsAfCjCV",
+      "name": "AppleSkin",
+      "url": "https://modrinth.com/mod/appleskin",
+      "categories": [
+        "food",
+        "utility"
+      ],
+      "description": {
+        "en": "Food/hunger-related HUD improvements",
+        "fr": "Affiche la saturation et la nourriture restante dans l'interface."
+      },
+      "side": "both"
+    },
+    {
+      "id": "P0Mu4wcQ",
+      "name": "Artifacts",
+      "url": "https://modrinth.com/mod/artifacts",
+      "categories": [
+        "adventure",
+        "worldgen"
+      ],
+      "description": {
+        "en": "Adds various treasure items that can be found through exploration",
+        "fr": "Des objets trésors rares à trouver en explorant."
+      },
+      "side": "both"
+    },
+    {
+      "id": "fALzjamp",
+      "name": "Chunky",
+      "url": "https://modrinth.com/mod/chunky",
+      "categories": [
+        "optimization",
+        "utility",
+        "worldgen"
+      ],
+      "description": {
+        "en": "Pre-generates chunks, quickly and efficiently",
+        "fr": "Génère le monde à l'avance pour moins de lag (côté serveur)."
+      },
+      "side": "server"
+    },
+    {
+      "id": "LNytGWDc",
+      "name": "Create",
+      "url": "https://modrinth.com/mod/create",
+      "categories": [
+        "decoration",
+        "technology",
+        "utility"
+      ],
+      "description": {
+        "en": "Aesthetic Technology that empowers the Player",
+        "fr": "Machines et mécanismes à engrenages, belles et utiles."
+      },
+      "side": "both"
+    },
+    {
+      "id": "R2OftAxM",
+      "name": "Farmer's Delight",
+      "url": "https://modrinth.com/mod/farmers-delight",
+      "categories": [
+        "decoration",
+        "equipment",
+        "food"
+      ],
+      "description": {
+        "en": "A cozy expansion to farming and cooking!",
+        "fr": "Agriculture et cuisine étendues, tout en douceur."
+      },
+      "side": "both"
+    },
+    {
+      "id": "uXXizFIs",
+      "name": "FerriteCore",
+      "url": "https://modrinth.com/mod/ferrite-core",
+      "categories": [
+        "optimization",
+        "utility"
+      ],
+      "description": {
+        "en": "Memory usage optimizations",
+        "fr": "Réduit l'utilisation de la mémoire."
+      },
+      "side": "both"
+    },
+    {
+      "id": "YL57xq9U",
+      "name": "Iris Shaders",
+      "url": "https://modrinth.com/mod/iris",
+      "categories": [
+        "decoration",
+        "optimization"
+      ],
+      "description": {
+        "en": "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs",
+        "fr": "Permet d'utiliser des shaders (compatible avec ceux d'OptiFine)."
+      },
+      "side": "client"
+    },
+    {
+      "id": "s4OWxYQQ",
+      "name": "Iron's Spells 'n Spellbooks",
+      "url": "https://modrinth.com/mod/irons-spells-n-spellbooks",
+      "categories": [
+        "adventure",
+        "equipment",
+        "magic"
+      ],
+      "description": {
+        "en": "A magic mod bringing back the classic RPG spellcasting fantasy. (irons spells and spellbooks)",
+        "fr": "De la magie RPG : sorts, grimoires et écoles de magie."
+      },
+      "side": "both"
+    },
+    {
+      "id": "nvQzSEkH",
+      "name": "Jade 🔍",
+      "url": "https://modrinth.com/mod/jade",
+      "categories": [
+        "utility"
+      ],
+      "description": {
+        "en": "Shows information about what you are looking at. (Hwyla/Waila fork for Minecraft 1.16+)",
+        "fr": "Affiche des infos sur le bloc ou la créature que tu regardes."
+      },
+      "side": "both"
+    },
+    {
+      "id": "u6dRKJwZ",
+      "name": "Just Enough Items (JEI)",
+      "url": "https://modrinth.com/mod/jei",
+      "categories": [
+        "library",
+        "utility"
+      ],
+      "description": {
+        "en": "View Items and Recipes",
+        "fr": "Voir tous les objets et leurs recettes."
+      },
+      "side": "both"
+    },
+    {
+      "id": "nmDcB62a",
+      "name": "ModernFix",
+      "url": "https://modrinth.com/mod/modernfix",
+      "categories": [
+        "optimization",
+        "utility"
+      ],
+      "description": {
+        "en": "All-in-one mod that improves performance, reduces memory usage, and fixes many bugs. Compatible with all your favorite performance mods!",
+        "fr": "Améliore les performances et corrige de nombreux bogues."
+      },
+      "side": "both"
+    },
+    {
+      "id": "AANobbMI",
+      "name": "Sodium",
+      "url": "https://modrinth.com/mod/sodium",
+      "categories": [
+        "optimization"
+      ],
+      "description": {
+        "en": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter.",
+        "fr": "Moteur de rendu bien plus rapide : plus d'images par seconde."
+      },
+      "side": "client"
+    },
+    {
+      "id": "TyCTlI4b",
+      "name": "Sophisticated Backpacks",
+      "url": "https://modrinth.com/mod/sophisticated-backpacks",
+      "categories": [
+        "storage"
+      ],
+      "description": {
+        "en": "Yet another backpack mod this time with backpack you can place in world, color in different color combinations, upgrade with more inventory and enhance with many functional upgrades",
+        "fr": "Sacs à dos améliorables, à poser et à colorer."
+      },
+      "side": "both"
+    },
+    {
+      "id": "fFEIiSDQ",
+      "name": "Supplementaries",
+      "url": "https://modrinth.com/mod/supplementaries",
+      "categories": [
+        "decoration",
+        "game-mechanics",
+        "utility"
+      ],
+      "description": {
+        "en": "Vanilla+ additions: Jars, signposts, faucets, weather vanes spring launchers, sconces, planters, lights, decoration and automation",
+        "fr": "Ajouts vanilla+ : bocaux, panneaux indicateurs, robinets, girouettes…"
+      },
+      "side": "both"
+    },
+    {
+      "id": "8oi3bsk5",
+      "name": "Terralith",
+      "url": "https://modrinth.com/mod/terralith",
+      "categories": [
+        "worldgen"
+      ],
+      "description": {
+        "en": "Explore almost 100 new biomes consisting of both realism and light fantasy, using just Vanilla blocks. Complete with several immersive structures to compliment the overhauled terrain.",
+        "fr": "Près de 100 nouveaux biomes, réalistes et un peu fantastiques."
+      },
+      "side": "both"
+    },
+    {
+      "id": "LOpKHB2A",
+      "name": "Waystones",
+      "url": "https://modrinth.com/mod/waystones",
+      "categories": [
+        "adventure",
+        "magic",
+        "transportation"
+      ],
+      "description": {
+        "en": "Teleport from waystone to waystone or craft magical scrolls to warp.",
+        "fr": "Se téléporter de pierre de passage en pierre de passage."
+      },
+      "side": "both"
+    },
+    {
+      "id": "1bokaNcj",
+      "name": "Xaero's Minimap",
+      "url": "https://modrinth.com/mod/xaeros-minimap",
+      "categories": [
+        "adventure",
+        "transportation",
+        "utility"
+      ],
+      "description": {
+        "en": "Displays a map of the nearby world terrain, players, mobs, entities in the corner of your screen. Lets you create waypoints which help you find the locations you've marked.",
+        "fr": "Une minicarte dans le coin de l'écran."
+      },
+      "side": "client"
+    },
+    {
+      "id": "o1C1Dkj5",
+      "name": "YUNG's Better Dungeons",
+      "url": "https://modrinth.com/mod/yungs-better-dungeons",
+      "categories": [
+        "adventure",
+        "decoration",
+        "worldgen"
+      ],
+      "description": {
+        "en": "A complete redesign of Minecraft's dungeons!",
+        "fr": "Des donjons entièrement repensés."
+      },
+      "side": "both"
+    }
+  ]
+}

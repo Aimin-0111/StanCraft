@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-21",
+    "tag": { "fr": "Annonce", "en": "Announcement" },
+    "title": { "fr": "Le site est en ligne", "en": "The website is live" },
+    "body": {
+      "fr": "Bienvenue sur le site de **StanCraft** ! Tu y trouveras le statut du serveur, le modpack à télécharger et le guide pour te connecter.\n\nLe serveur est encore en préparation. Suis les nouvelles ici ou sur Discord.",
+      "en": "Welcome to the **StanCraft** website! Here you'll find the server status, the modpack download and a guide to join.\n\nThe server is still being set up. Follow the news here or on Discord."
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "tag": { "fr": "Modpack", "en": "Modpack" },
+    "title": { "fr": "On choisit le modpack", "en": "Picking the modpack" },
+    "body": {
+      "fr": "Deux idées sont sur la table :\n\n- un pack **NeoForge 1.21.1** vanilla+ avec de l'aventure et du RPG ;\n- un pack **Cobblemon** (Pokémon).\n\nDonne ton avis sur Discord. Tu peux aussi proposer un mod.",
+      "en": "Two ideas are on the table:\n\n- a **NeoForge 1.21.1** vanilla+ pack with adventure and RPG mods;\n- a **Cobblemon** (Pokémon) pack.\n\nTell us what you think on Discord. You can also suggest a mod."
+    }
+  }
+]

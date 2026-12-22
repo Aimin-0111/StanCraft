@@ -4,9 +4,12 @@
 
 const ADDRESS = /^[a-z0-9.-]+(:\d{1,5})?$/i;
 
+// Give up on a service that takes more than 8 seconds, so a slow connection still gets an answer.
+const get = (url) => fetch(url, { signal: AbortSignal.timeout(8000) });
+
 const APIS = {
   async mcsrvstat(address) {
-    const res = await fetch(`https://api.mcsrvstat.us/3/${address}`);
+    const res = await get(`https://api.mcsrvstat.us/3/${address}`);
     if (!res.ok) throw new Error(`mcsrvstat ${res.status}`);
     const d = await res.json();
     return {
@@ -23,7 +26,7 @@ const APIS = {
   },
 
   async mcstatus(address) {
-    const res = await fetch(`https://api.mcstatus.io/v2/status/java/${address}`);
+    const res = await get(`https://api.mcstatus.io/v2/status/java/${address}`);
     if (!res.ok) throw new Error(`mcstatus ${res.status}`);
     const d = await res.json();
     return {
@@ -60,9 +63,10 @@ export async function fetchStatus(address, preferred = "mcsrvstat") {
 
 // --- MOTD with Minecraft § formatting codes, built with DOM nodes (never innerHTML) ---
 
+// The game's darkest colours are lightened here so they stay readable on the dark panel.
 const COLORS = {
-  0: "#000000", 1: "#0000aa", 2: "#00aa00", 3: "#00aaaa", 4: "#aa0000", 5: "#aa00aa", 6: "#ffaa00", 7: "#aaaaaa",
-  8: "#555555", 9: "#5555ff", a: "#55ff55", b: "#55ffff", c: "#ff5555", d: "#ff55ff", e: "#ffff55", f: "#ffffff",
+  0: "#7d8b99", 1: "#7b8cff", 2: "#3fc75a", 3: "#2fc0c0", 4: "#ff6b6b", 5: "#d873d8", 6: "#ffaa00", 7: "#b4bec8",
+  8: "#8794a1", 9: "#8f9bff", a: "#55ff55", b: "#55ffff", c: "#ff5555", d: "#ff55ff", e: "#ffff55", f: "#ffffff",
 };
 
 export function renderMotd(lines, into) {
@@ -90,7 +94,7 @@ export function renderMotd(lines, into) {
       // Hex colour: §x§R§R§G§G§B§B
       if (code === "x" && /^(§[0-9a-f]){6}$/i.test(line.slice(i + 2, i + 14))) {
         flush();
-        style = { color: "#" + line.slice(i + 2, i + 14).replace(/§/g, "") };
+        style = { color: `color-mix(in srgb, #${line.slice(i + 2, i + 14).replace(/§/g, "")} 75%, white)` };
         i += 13;
         continue;
       }

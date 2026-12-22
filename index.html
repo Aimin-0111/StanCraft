@@ -3,199 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StanCraft</title>
-<meta name="description" content="StanCraft : serveur Minecraft Java moddé entre élèves. Statut, modpack, règles et guide pour rejoindre.">
+<title>StanCraft, serveur Minecraft</title>
+<meta name="description" content="Notre serveur Minecraft moddé : son statut en direct, comment rejoindre et le modpack.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0d0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0d0c'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%2334d399'/%3E%3C/svg%3E">
-<script>
-  (() => {
-    const lang = localStorage.getItem("stancraft-lang");
-    if (lang === "en" || lang === "fr") document.documentElement.lang = lang;
-  })();
-</script>
+<meta name="theme-color" content="#0a111c">
+<!-- Preview card when the link is shared on Discord. The image needs a full address. -->
+<meta property="og:title" content="StanCraft">
+<meta property="og:description" content="Notre serveur Minecraft moddé : statut en direct, comment rejoindre et modpack.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aimin-0111.github.io/StanCraft/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script>
+  try { if (localStorage.getItem("stancraft-lang") === "en") document.documentElement.lang = "en"; } catch (e) {}
+</script>
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="assets/js/i18n.js">
+<link rel="modulepreload" href="assets/js/status.js">
+<link rel="modulepreload" href="assets/js/scene.js">
 <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
 <header class="top">
-  <div class="top-inner">
-    <a class="logo" href="#top" aria-label="StanCraft"><span class="logo-block" aria-hidden="true"></span>stancraft<span class="cursor" aria-hidden="true">_</span></a>
-    <span class="chip" data-chip="checking" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="chip-text">…</span></span>
-    <nav class="nav" aria-label="Sections">
-      <a href="#status" data-i18n="nav.status">Statut</a>
-      <a href="#join" data-i18n="nav.join">Rejoindre</a>
-      <a href="#pack" data-i18n="nav.pack">Modpack</a>
-      <a href="#mods" data-i18n="nav.mods">Mods</a>
-      <a href="#rules" data-i18n="nav.rules">Règles</a>
-      <a href="#news" data-i18n="nav.news">Nouvelles</a>
-    </nav>
-    <button class="lang" type="button" data-i18n="lang.button" data-i18n-attr="aria-label:lang.label">EN</button>
-  </div>
+  <a class="logo" href="#main" aria-label="StanCraft">
+    <svg class="lantern" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="frame" d="M7 1h2v2H7zM4 3h8v2H4zM4 12h8v2H4z"/><path class="glass" d="M4 5h8v7H4z"/><path class="flame" d="M6 7h4v4H6z"/></svg>
+    <span>StanCraft</span>
+  </a>
+  <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+    <a href="#join" data-i18n="nav.join">Rejoindre</a>
+    <a href="#pack" data-i18n="nav.pack">Modpack</a>
+    <a href="#news" data-i18n="nav.news">Nouvelles</a>
+  </nav>
+  <button class="lang" type="button" aria-label="Switch to English" data-i18n="lang.button" data-i18n-attr="aria-label:lang.label">EN</button>
 </header>
 
-<main id="main">
-  <section class="hero" id="top">
-    <div class="hero-text">
-      <p class="kicker mono" data-i18n="hero.kicker">serveur minecraft · java · moddé</p>
-      <h1>StanCraft</h1>
-      <p class="tagline" data-config-text="site.tagline"></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#join" data-i18n="hero.join">Comment rejoindre</a>
-        <a class="btn" href="#pack" data-i18n="hero.pack">Télécharger le modpack</a>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-h">
+    <canvas class="scene" data-scene role="img" aria-label="Une cabane dans la neige, la nuit, sous une aurore boréale. Une fenêtre est éclairée, le feu de camp est éteint."></canvas>
+    <div class="hero-in">
+      <div class="intro">
+        <h1 id="hero-h">StanCraft</h1>
+        <p class="tagline" data-config-text="site.tagline">Notre serveur Minecraft moddé. On construit, on explore et on joue ensemble, même quand on n'est que deux.</p>
+        <a class="btn btn-main" href="#join" data-hero-cta>Préparer mon jeu</a>
       </div>
-    </div>
-    <div class="term" aria-label="Terminal">
-      <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><em>stancraft:~</em></div>
-      <div class="term-body mono">
-        <div class="term-line"><span class="prompt">$</span> connect <span class="addr" data-address></span>
-          <button class="copy" type="button" data-copy data-i18n-attr="aria-label:copy.label"><span data-i18n="copy">Copier</span></button>
-        </div>
-        <div class="term-line term-status" data-term-status><span class="muted">…</span></div>
-        <div class="term-line muted" data-term-pack></div>
-        <div class="term-line"><span class="prompt">$</span> <span class="cursor" aria-hidden="true">▍</span></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="status" aria-labelledby="status-h">
-    <p class="cmd mono" aria-hidden="true">$ status</p>
-    <h2 id="status-h" data-i18n="status.title">Statut du serveur</h2>
-    <div class="status" data-state="checking">
-      <div class="status-bar">
-        <span class="dot" aria-hidden="true"></span>
-        <strong class="status-label" data-status-label aria-live="polite">Vérification…</strong>
-        <span class="status-updated muted mono" data-status-updated></span>
-        <button class="btn btn-small" type="button" data-refresh data-i18n="status.refresh">Actualiser</button>
-      </div>
-      <p class="status-note" data-status-note hidden></p>
-      <div class="status-grid">
-        <div class="stat">
-          <span class="stat-label" data-i18n="status.players">Joueurs</span>
-          <span class="stat-value mono" data-status-players>–</span>
-          <span class="meter" aria-hidden="true"><span data-status-meter></span></span>
+      <section class="status" data-state="soon" aria-labelledby="status-h">
+        <h2 id="status-h" data-status-title aria-live="polite">Le serveur est en préparation</h2>
+        <div class="log" data-status-log>
+          <p>Il n'est pas encore ouvert aux joueurs.</p>
+          <p>Son adresse s'affichera ici le jour de l'ouverture.</p>
         </div>
-        <div class="stat">
-          <span class="stat-label" data-i18n="status.version">Version</span>
-          <span class="stat-value mono" data-status-version>–</span>
+        <div class="address" data-address-row hidden>
+          <code data-address></code>
+          <button class="btn btn-copy" type="button" data-copy><span data-i18n="copy">Copier l'adresse</span></button>
         </div>
-        <div class="stat stat-wide">
-          <span class="stat-label" data-i18n="status.motd">Message du serveur</span>
-          <div class="motd mono" data-status-motd>–</div>
+        <div class="checked" data-checked-row hidden>
+          <span data-checked></span>
+          <button class="link" type="button" data-refresh data-i18n="status.refresh">Vérifier</button>
         </div>
-        <div class="stat stat-wide">
-          <span class="stat-label" data-i18n="status.who">Connectés</span>
-          <div class="players" data-status-list></div>
-        </div>
-      </div>
-      <p class="fine muted" data-status-source></p>
+      </section>
+
+      <p class="caption" data-caption>Quand le serveur ouvrira, le feu s'allumera ici, avec une lanterne pour chaque joueur connecté.</p>
     </div>
   </section>
 
   <section class="section" id="join" aria-labelledby="join-h">
-    <p class="cmd mono" aria-hidden="true">$ join --guide</p>
-    <h2 id="join-h" data-i18n="join.title">Comment rejoindre</h2>
-    <p class="lead" data-i18n="join.lead"></p>
+    <div class="side">
+      <h2 id="join-h" data-i18n="join.title">Comment rejoindre</h2>
+      <p data-join-lead>Tu peux déjà faire 2 étapes sur 5. Les autres s'ouvriront ici quand le serveur sera prêt.</p>
+      <p class="quiet" data-join-progress aria-live="polite">Coche ce qui est fait pour allumer les lanternes. C'est gardé sur cet appareil seulement.</p>
+    </div>
     <ol class="steps">
-      <li class="step">
-        <h3 data-i18n="join.s1.title"></h3>
-        <p data-i18n="join.s1_html"></p>
-        <p><a class="link-out" href="https://www.minecraft.net/" target="_blank" rel="noopener" data-i18n="join.s1.link"></a></p>
+      <li class="step" data-step="1">
+        <input type="checkbox" id="step1">
+        <div class="step-body">
+          <h3><label for="step1" data-i18n="join.s1.title">Avoir Minecraft : Java Edition</label></h3>
+          <p data-i18n="join.s1">Il faut la version Java, sur ordinateur (elle est payante). Bedrock, les consoles et les téléphones ne peuvent pas se connecter.</p>
+          <p><a href="https://www.minecraft.net/" target="_blank" rel="noopener" data-i18n="join.s1.link">Voir Minecraft sur minecraft.net</a></p>
+        </div>
       </li>
-      <li class="step">
-        <h3 data-i18n="join.s2.title"></h3>
-        <p data-i18n="join.s2_html"></p>
-        <p class="row">
-          <a class="btn btn-small" href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App ↗</a>
-          <a class="btn btn-small" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">Prism Launcher ↗</a>
-        </p>
+      <li class="step" data-step="2">
+        <input type="checkbox" id="step2">
+        <div class="step-body">
+          <h3><label for="step2" data-i18n="join.s2.title">Installer un launcher</label></h3>
+          <p data-i18n="join.s2">C'est lui qui installera les mods à ta place. Prends Modrinth App si tu n'en as pas encore, ou garde Prism Launcher si tu le connais. Les deux sont gratuits. Connecte-toi avec le compte Microsoft qui possède le jeu.</p>
+          <p class="links">
+            <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a>
+            <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener">Prism Launcher</a>
+          </p>
+        </div>
       </li>
-      <li class="step">
-        <h3 data-i18n="join.s3.title"></h3>
-        <p data-i18n="join.s3_html"></p>
+      <li class="step waiting" data-step="3">
+        <input type="checkbox" id="step3" disabled>
+        <div class="step-body">
+          <h3><label for="step3" data-i18n="join.s3.title">Demander ta place</label></h3>
+          <div data-when="open" hidden>
+            <p data-i18n="join.s3_html"></p>
+            <p><a data-discord target="_blank" rel="noopener" data-i18n="join.s3.link">Rejoindre le Discord</a></p>
+          </div>
+          <p data-when="wait" data-i18n="join.s3.wait_html">Le serveur aura une liste blanche. Tu donneras ton <strong>pseudo Java</strong> sur Discord et un admin t'ajoutera. Le lien Discord arrive ici.</p>
+        </div>
       </li>
-      <li class="step">
-        <h3 data-i18n="join.s4.title"></h3>
-        <p data-i18n="join.s4_html"></p>
+      <li class="step waiting" data-step="4">
+        <input type="checkbox" id="step4" disabled>
+        <div class="step-body">
+          <h3><label for="step4" data-i18n="join.s4.title">Installer le modpack</label></h3>
+          <div data-when="open" hidden>
+            <p data-i18n="join.s4_html"></p>
+            <ul>
+              <li data-i18n="join.s4.modrinth_html"></li>
+              <li data-i18n="join.s4.prism_html"></li>
+            </ul>
+          </div>
+          <p data-when="wait" data-i18n="join.s4.wait">Le modpack n'est pas encore choisi.</p>
+        </div>
       </li>
-      <li class="step">
-        <h3 data-i18n="join.s5.title"></h3>
-        <p data-i18n="join.s5_html"></p>
-      </li>
-      <li class="step">
-        <h3 data-i18n="join.s6.title"></h3>
-        <p data-i18n="join.s6_html"></p>
-        <div class="addr-box mono">
-          <span class="addr" data-address></span>
-          <button class="copy" type="button" data-copy data-i18n-attr="aria-label:copy.label"><span data-i18n="copy">Copier</span></button>
+      <li class="step waiting" data-step="5">
+        <input type="checkbox" id="step5" disabled>
+        <div class="step-body">
+          <h3><label for="step5" data-i18n="join.s5.title">Ajouter le serveur</label></h3>
+          <div data-when="open" hidden>
+            <p data-i18n="join.s5_html"></p>
+            <div class="address">
+              <code data-address></code>
+              <button class="btn btn-copy" type="button" data-copy><span data-i18n="copy">Copier l'adresse</span></button>
+            </div>
+          </div>
+          <p data-when="wait" data-i18n="join.s5.wait_html">Dans le jeu, ce sera <em>Multijoueur</em>, puis <em>Ajouter un serveur</em>. L'adresse arrive à l'ouverture.</p>
         </div>
       </li>
     </ol>
-    <p class="note" data-i18n="join.note"></p>
   </section>
 
   <section class="section" id="pack" aria-labelledby="pack-h">
-    <p class="cmd mono" aria-hidden="true">$ pack --info</p>
-    <h2 id="pack-h" data-i18n="pack.title">Modpack</h2>
-    <div class="pack">
-      <div class="card pack-card" data-pack></div>
-      <div class="card changelog">
-        <h3 data-i18n="pack.changelog">Journal des modifications</h3>
-        <div data-changelog></div>
-      </div>
+    <div class="side">
+      <h2 id="pack-h" data-i18n="pack.title">Le modpack</h2>
     </div>
-  </section>
-
-  <section class="section" id="mods" aria-labelledby="mods-h">
-    <p class="cmd mono" aria-hidden="true">$ ls mods/</p>
-    <h2 id="mods-h" data-i18n="mods.title">Liste des mods</h2>
-    <p class="note" data-mods-placeholder hidden data-i18n="mods.placeholder"></p>
-    <div class="mods-tools">
-      <label class="search">
-        <span class="visually-hidden" data-i18n="mods.search">Chercher un mod</span>
-        <span class="search-icon mono" aria-hidden="true">/</span>
-        <input type="search" data-mods-search data-i18n-attr="placeholder:mods.search" autocomplete="off" spellcheck="false">
-      </label>
-      <span class="muted mono" data-mods-count aria-live="polite"></span>
-    </div>
-    <ul class="mods" data-mods></ul>
-  </section>
-
-  <section class="section" id="rules" aria-labelledby="rules-h">
-    <p class="cmd mono" aria-hidden="true">$ cat rules.txt</p>
-    <h2 id="rules-h" data-i18n="rules.title">Règles et accès</h2>
-    <p class="lead" data-i18n="rules.lead"></p>
-    <div class="rules-layout">
-      <ol class="rules" data-rules></ol>
-      <aside class="card whitelist" aria-labelledby="wl-h">
-        <h3 id="wl-h" data-i18n="wl.title">Se faire ajouter à la liste blanche</h3>
-        <ol class="wl-steps">
-          <li data-i18n="wl.s1"></li>
-          <li data-wl-channel></li>
-          <li data-i18n="wl.s3"></li>
-        </ol>
-        <div data-discord></div>
-        <p class="fine muted" data-i18n="wl.privacy"></p>
-      </aside>
+    <div data-pack>
+      <p class="big">Il n'est pas encore choisi.</p>
+      <p>On cherche quelque chose de léger, pour que le jeu reste fluide chez tout le monde.</p>
+      <p class="quiet">Une fois choisi, tu trouveras ici le téléchargement, les nouveautés de chaque version et la liste des mods.</p>
     </div>
   </section>
 
   <section class="section" id="news" aria-labelledby="news-h">
-    <p class="cmd mono" aria-hidden="true">$ tail news.log</p>
-    <h2 id="news-h" data-i18n="news.title">Nouvelles</h2>
-    <div class="news" data-news></div>
-    <button class="btn btn-small" type="button" data-news-more hidden></button>
+    <div class="side">
+      <h2 id="news-h" data-i18n="news.title">Nouvelles</h2>
+    </div>
+    <div>
+      <div class="news" data-news></div>
+      <button class="link" type="button" data-news-more hidden></button>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p data-i18n="footer.text">StanCraft est un projet d'élèves non officiel. Non affilié à Mojang ni à Microsoft.</p>
-  <p class="muted" data-i18n="footer.privacy"></p>
+  <p data-i18n="footer.text">Projet d'élèves, non officiel. Sans lien avec Mojang ni Microsoft.</p>
+  <p data-i18n="footer.privacy">Pas de suivi ni de formulaire. Ta langue et tes étapes cochées restent sur ton appareil.</p>
 </footer>
 
-<div class="visually-hidden" aria-live="polite" data-announce></div>
-<noscript><p class="noscript">Ce site a besoin de JavaScript pour afficher le statut, le modpack et les nouvelles. · This site needs JavaScript.</p></noscript>
+<div class="sr" aria-live="polite" data-announce></div>
+<noscript><p class="noscript">Active JavaScript pour voir le statut du serveur et les nouvelles. (Turn on JavaScript to see the server status and news.)</p></noscript>
 </body>
 </html>

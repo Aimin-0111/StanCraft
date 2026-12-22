@@ -1,20 +1,10 @@
 [
   {
     "date": "2026-12-21",
-    "tag": { "fr": "Annonce", "en": "Announcement" },
-    "title": { "fr": "Le site est en ligne", "en": "The website is live" },
+    "title": { "fr": "On cherche un modpack léger", "en": "Looking for a light modpack" },
     "body": {
-      "fr": "Bienvenue sur le site de **StanCraft** ! Tu y trouveras le statut du serveur, le modpack à télécharger et le guide pour te connecter.\n\nLe serveur est encore en préparation. Suis les nouvelles ici ou sur Discord.",
-      "en": "Welcome to the **StanCraft** website! Here you'll find the server status, the modpack download and a guide to join.\n\nThe server is still being set up. Follow the news here or on Discord."
-    }
-  },
-  {
-    "date": "2026-12-20",
-    "tag": { "fr": "Modpack", "en": "Modpack" },
-    "title": { "fr": "On choisit le modpack", "en": "Picking the modpack" },
-    "body": {
-      "fr": "Deux idées sont sur la table :\n\n- un pack **NeoForge 1.21.1** vanilla+ avec de l'aventure et du RPG ;\n- un pack **Cobblemon** (Pokémon).\n\nDonne ton avis sur Discord. Tu peux aussi proposer un mod.",
-      "en": "Two ideas are on the table:\n\n- a **NeoForge 1.21.1** vanilla+ pack with adventure and RPG mods;\n- a **Cobblemon** (Pokémon) pack.\n\nTell us what you think on Discord. You can also suggest a mod."
+      "fr": "Le serveur se prépare, mais il reste un choix à faire : le modpack. On veut quelque chose de plus léger que les très gros packs, pour que tout le monde puisse jouer.\n\nTu as une idée ? Parles-en au groupe.",
+      "en": "The server is being set up, but there's one choice left: the modpack. We want something lighter than the very big packs, so everyone can play.\n\nGot an idea? Tell the group."
     }
   }
 ]

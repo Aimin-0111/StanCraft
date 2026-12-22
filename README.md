@@ -1,8 +1,16 @@
 # StanCraft
 
-Website for the StanCraft Minecraft server: live status, how to join, modpack download, mod list, rules and whitelist, news. French and English, dark, works on phones.
+Website for the StanCraft Minecraft server: live status, how to join, modpack and news. French and English, dark, works on phones.
 
-Plain HTML, CSS and JavaScript. No build step, so it can go straight onto GitHub Pages.
+Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve the folder as it is.
+
+The first screen is a small block world drawn by the site itself. Its lights show the server's real state:
+
+| Server | Scene |
+|---|---|
+| being prepared (no address yet) | one window lit in the cabin |
+| open | windows and campfire lit, plus **one lantern for each player online** (up to 8) |
+| off, or status unknown | everything dark |
 
 ## Run it locally
 
@@ -14,43 +22,52 @@ python -m http.server 4174
 
 Then open <http://localhost:4174>.
 
-To see what the status section looks like with a real online server, add `?server=` to the URL, for example <http://localhost:4174/?server=play.wynncraft.com>. This only changes which server the status comes from; the address shown on the page stays the one in `config.js`.
+### See every state
+
+The server doesn't exist yet, so there is a preview with made-up data. A yellow bar on the page says so and lets you switch.
+
+- <http://localhost:4174/?preview=online> (add `&players=5` to choose how many)
+- `?preview=empty`, `offline`, `unknown`, `pack` (a chosen modpack with mods and a changelog), `soon` (today's state)
+- `?server=play.wynncraft.com` checks a real server's status, to test the live part
 
 ## Where things are
 
 | File | What it holds |
 |---|---|
-| `config.js` | Server address, Discord link, modpack name, version and download link, tagline, accent colour |
+| `config.js` | Server address, Discord link, modpack, tagline, accent colour |
 | `data/news.json` | News posts |
 | `data/changelog.json` | Modpack changelog, one entry per version |
 | `data/mods.json` | Mod list (generated, see below) |
-| `data/rules.json` | Server rules |
 | `assets/js/i18n.js` | All other text on the page, in French and English |
+| `assets/js/scene.js` | The night scene |
+| `assets/js/status.js` | The live status |
+| `assets/js/preview.js` | The made-up data for `?preview=` |
+| `assets/share.png` | The picture Discord shows when someone posts the link |
 | `tools/build_mods.py` | Builds `data/mods.json` from the modpack |
 
 Any text in `config.js` or `data/` can be one string, or `{ "fr": "...", "en": "..." }` for both languages. If one language is missing, the other is shown.
 
-## Change the config values
+## When something gets decided
 
-Open `config.js` and edit the values. The main ones:
+Edit `config.js`. The page adapts on its own: each empty value `""` means "not decided yet", and the matching step in the join guide stays greyed out until you fill it in.
 
-- `server.address`: what players type in Minecraft, for example `something.duckdns.org`. Add `:port` only if the port isn't 25565. The placeholder `stancraft.example` never answers, so the site shows "offline" until you change it.
-- `discord.invite`: the Discord invite link. Also set `discord.whitelistChannel` if the channel isn't `#whitelist`.
-- `modpack.name`, `version`, `minecraft`, `loader`, `loaderVersion`, `released`: shown in the Modpack section.
-- `modpack.downloadUrl`: link to the `.mrpack` file. A GitHub release asset works well. A file in the repo also works, e.g. `downloads/StanCraft-0.2.0.mrpack`.
-- `modpack.modrinthUrl`: optional, the pack's Modrinth page.
-- `site.accent`: the main colour. Pick a bright one, because the text on accent buttons is dark.
+| Decision | Change | What happens |
+|---|---|---|
+| Discord link | `discord.invite` (and `whitelistChannel`) | Step 3 opens |
+| Modpack | `modpack.name`, `version`, `minecraft`, `loader`, `released`, `downloadUrl` | The Modpack section shows the pack, and step 4 opens |
+| Server address | `server.address`, e.g. `something.duckdns.org` | The live status starts, the copy button appears, and step 5 opens |
 
-An empty string `""` means "not ready yet". The download and Discord buttons then say "coming soon" instead of being broken links.
+While the address ends in `.example`, the site says the server is being prepared and checks nothing. Add `:port` to the address only if the port isn't 25565.
+
+`site.accent` is the main colour (buttons, links, aurora). Pick a bright one, because the text on buttons is dark.
 
 ## Add a news post
 
-Add an entry at the top of `data/news.json`. The order in the file doesn't matter, posts are sorted by date.
+Add an entry in `data/news.json`. Posts are sorted by date, and the 3 newest show first.
 
 ```json
 {
   "date": "2027-01-10",
-  "tag": { "fr": "Serveur", "en": "Server" },
   "title": { "fr": "Le serveur ouvre !", "en": "The server is open!" },
   "body": {
     "fr": "Premier paragraphe.\n\nDeuxième paragraphe avec du **gras** et un [lien](https://example.com).\n\n- une liste\n- de choses",
@@ -59,62 +76,48 @@ Add an entry at the top of `data/news.json`. The order in the file doesn't matte
 }
 ```
 
-The body is simple Markdown: a blank line (`\n\n`) starts a new paragraph, and lines starting with `- ` make a list. `**bold**`, `*italic*`, `` `code` `` and `[text](https://...)` links work. HTML is not allowed and shows as plain text. Only the 3 newest posts are shown until the visitor clicks "show all".
+The body is simple Markdown: `\n\n` starts a new paragraph, lines starting with `- ` make a list, and `**bold**`, `*italic*`, `` `code` `` and `[text](https://...)` work. HTML shows as plain text.
 
 Watch the commas: every entry except the last one needs a `,` after its closing `}`.
 
-## Release a new modpack version
+## Release a modpack version
 
 1. Export the pack from the Modrinth App (or Prism) as a `.mrpack`.
 2. Upload it (for example as a GitHub release) and put the link in `modpack.downloadUrl`.
 3. Update `modpack.version` and `modpack.released` in `config.js`.
-4. Add an entry at the top of `data/changelog.json`. The entry whose version matches `config.js` gets the "current" badge.
-5. Update the mod list (next section).
+4. Add an entry to `data/changelog.json`:
 
-## Update the mod list
+   ```json
+   { "version": "1.1", "date": "2027-02-01", "changes": { "fr": ["Ajout de ..."], "en": ["Added ..."] } }
+   ```
+5. Update the mod list:
 
-The mod list is generated from the pack's `modrinth.index.json`. You don't have to unzip anything: give the script the `.mrpack` file directly.
+   ```sh
+   python tools/build_mods.py path/to/the-pack.mrpack
+   ```
 
-```sh
-python tools/build_mods.py path/to/StanCraft-0.2.0.mrpack
-```
+The script reads the pack's `modrinth.index.json`, asks the Modrinth API for each mod's name, description and page, and writes `data/mods.json`. The descriptions are in English. To add a French one, write a `"fr"` next to the `"en"`; the script keeps it the next time you run it. Mods that aren't on Modrinth aren't in the index, so add them by hand if you want them listed.
 
-It reads the mods in the pack and asks the Modrinth API for each one's name, one-line description and page. Then it writes `data/mods.json`. It also prints the pack's Minecraft and loader versions so you can check `config.js`.
-
-The descriptions from Modrinth are in English. To add French ones, write a `"fr"` next to the `"en"` in `data/mods.json`:
-
-```json
-"description": {
-  "en": "Food/hunger-related HUD improvements",
-  "fr": "Affiche la saturation et la nourriture restante dans l'interface."
-}
-```
-
-The script keeps the French descriptions you already wrote when you run it again (it matches mods by their Modrinth id). It also lists the mods that still have no French description.
-
-Mods that aren't on Modrinth (files in the pack's `overrides`) aren't in the index and won't appear. Add them to `data/mods.json` by hand if you want them listed.
-
-The current list is an example built from `tools/sample.modrinth.index.json` with `--placeholder`, which shows the "example list" note on the site. A normal run (without `--placeholder`) removes the note.
-
-## Change the rules or the page text
-
-- Rules: `data/rules.json`, one entry per rule, with a title and a text in each language.
-- Everything else (buttons, headings, the join guide, the whitelist steps): `assets/js/i18n.js`. Each key exists in `fr` and `en`; change both.
+`tools/sample.modrinth.index.json` is a made-up index to try the script without a real pack (use `--out somewhere-else.json`).
 
 ## How the live status works
 
-The visitor's browser asks a public status service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails. The home server itself never serves the website. The status is checked when the page opens, then every 60 seconds while the tab is visible. Both services cache results for about a minute, so a change can take a minute or two to appear.
+The visitor's browser asks a public service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails or takes more than 8 seconds. It checks when the page opens, then every 60 seconds while the tab is visible. Both services keep results for a minute or so, so a change can take a little time to appear.
 
-States: **online** (players, version, coloured message of the day, names if the server shares them), **offline** (the service reached nothing), **unknown** (neither service answered).
+## Publishing
 
-## Publishing (later)
+In the GitHub repo: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
-Not done yet: there's no GitHub repo for this. When it's time, GitHub Pages can serve this folder as it is (Settings → Pages → deploy from branch, root folder). The empty `.nojekyll` file tells GitHub to serve the files without processing them.
+The address of `assets/share.png` is written in full in `index.html` (Discord needs that). Change it there if the site moves.
 
-Privacy notes:
-- The site collects nothing: no forms, no analytics, no cookies. Only the language choice is saved in the visitor's own browser.
-- The page has `<meta name="robots" content="noindex">` so search engines don't list it. The server address points to a home connection, so share the link through Discord rather than public pages.
-- Don't put real names on the site. Player names in the status section are Minecraft usernames, as reported by the server.
+Privacy:
+- No tracking, no forms, no cookies, and the fonts are in the repo. The language and the ticked steps are saved only in the visitor's browser. The status services see the visitor's IP address, like any site a browser contacts.
+- `noindex` asks search engines not to list the page. The server address will point to a home connection, so share the link on Discord rather than on public pages.
+- No real names on the site. Player names are Minecraft usernames, as reported by the server.
+
+## Credits
+
+Fonts: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Figtree](https://github.com/erikdkennedy/figtree), under the SIL Open Font License (`assets/fonts/OFL.txt`). The scene is drawn by code, with no Minecraft textures or artwork.
 
 ## Made with AI assistance
 

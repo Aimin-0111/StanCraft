@@ -94,11 +94,14 @@
         <input type="checkbox" id="step2">
         <div class="step-body">
           <h3><label for="step2" data-i18n="join.s2.title">Installer un launcher</label></h3>
-          <p data-i18n="join.s2">C'est lui qui installera les mods à ta place. Le launcher officiel de Minecraft ne suffit pas : prends l'application CurseForge, ou garde Prism Launcher si tu l'as déjà. Les deux sont gratuits. Connecte-toi avec le compte Microsoft qui possède le jeu.</p>
+          <p data-i18n="join.s2">C'est lui qui installera les mods à ta place : le launcher officiel de Minecraft ne sait pas le faire. Si tu hésites, prends CurseForge. Si tu en as déjà un autre de cette liste, garde-le et mets-le à jour. Ils sont tous gratuits. Connecte-toi avec le compte Microsoft qui possède le jeu.</p>
           <p class="links">
             <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">CurseForge</a>
             <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener">Prism Launcher</a>
+            <a href="https://atlauncher.com/downloads" target="_blank" rel="noopener">ATLauncher</a>
+            <a href="https://www.feed-the-beast.com/ftb-app" target="_blank" rel="noopener">FTB App</a>
           </p>
+          <p data-i18n="join.s2.modrinth">Tu utilises l'application Modrinth ? Le pack n'est pas sur Modrinth : installe aussi CurseForge, et tu pourras ensuite copier le pack dans Modrinth (étape 4).</p>
         </div>
       </li>
       <li class="step" data-step="3">
@@ -117,12 +120,52 @@
         <div class="step-body">
           <h3><label for="step4" data-i18n="join.s4.title">Installer le modpack</label></h3>
           <div data-when="open">
-            <p data-i18n="join.s4_html">Il faut exactement la version <strong>1.1.0</strong>, la même que le serveur.</p>
-            <ul>
-              <li data-i18n="join.s4.curseforge_html"><strong>CurseForge</strong> : ouvre <a href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-lite/files/8632969" target="_blank" rel="noopener">la page de la version 1.1.0</a> et clique sur <em>Install Via App</em>.</li>
-              <li data-i18n="join.s4.prism_html"><strong>Prism Launcher</strong> : <em>Add Instance</em>, puis <em>CurseForge</em>, cherche <em>All the Mods 10 Lite</em> et choisis la version 1.1.0. S'il te demande de télécharger quelques mods à la main, suis sa liste.</li>
-            </ul>
-            <p data-i18n="join.s4.memory_html">Donne <strong>6 Go</strong> de mémoire au jeu (4 au minimum, 8 au maximum). C'est dans les réglages <em>Minecraft</em> de CurseForge, ou dans les réglages <em>Java</em> de Prism. Le premier démarrage prend plusieurs minutes.</p>
+            <p data-i18n="join.s4_html">Il faut exactement la version <strong>1.1.0</strong>, la même que le serveur. Donne aussi <strong>6&nbsp;Go</strong> de mémoire au jeu (4 au minimum, 8 au maximum). Ouvre ton launcher dans la liste :</p>
+            <div class="launchers">
+              <details open>
+                <summary data-i18n="join.s4.curseforge.title">CurseForge (le plus simple)</summary>
+                <ol data-i18n="join.s4.curseforge_html">
+                  <li>Ouvre <a href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-lite/files/8632969" target="_blank" rel="noopener">la page de la version 1.1.0</a> et clique sur <em>Install Via App</em>.</li>
+                  <li>Mémoire : la roue dentée en bas à gauche, <em>Minecraft</em>, <em>Java Settings</em>.</li>
+                </ol>
+              </details>
+              <details>
+                <summary>Prism Launcher</summary>
+                <ol data-i18n="join.s4.prism_html">
+                  <li>Clique sur <em>Ajouter une instance</em> (<em>Add Instance</em>), puis sur <em>CurseForge</em>, et cherche <em>All the Mods 10 Lite</em>.</li>
+                  <li>En bas, choisis la version 1.1.0, puis <em>OK</em>.</li>
+                  <li>Si Prism parle de mods bloqués, clique sur <em>Ouvrir Manquant</em> (<em>Open Missing</em>) et télécharge chaque fichier : il les trouve tout seul. Ne clique pas sur <em>Passer</em> (<em>Skip</em>).</li>
+                  <li>Mémoire : <em>Modifier</em> (<em>Edit</em>), <em>Paramètres</em>, <em>Java</em>. Coche <em>Mémoire</em> et écris 6144 comme maximum.</li>
+                </ol>
+              </details>
+              <details>
+                <summary>ATLauncher</summary>
+                <ol data-i18n="join.s4.atlauncher_html">
+                  <li>Dans <em>Packs</em>, choisis <em>CurseForge</em> à gauche, cherche <em>All the Mods 10 Lite</em> et clique sur <em>Install</em> (pas <em>Create Server</em>).</li>
+                  <li>Dans <em>Version To Install</em>, choisis la version 1.1.0, puis <em>Install</em>.</li>
+                  <li>Si la fenêtre <em>Browser Download Mods</em> s'ouvre, clique sur <em>Open All In Browser</em> et télécharge chaque fichier. Ne clique pas sur <em>Skip Remaining</em>.</li>
+                  <li>Mémoire : <em>Settings</em>, <em>Java/Minecraft</em>, <em>Maximum Memory/Ram</em>. Mets 6144, puis <em>Save</em>.</li>
+                </ol>
+              </details>
+              <details>
+                <summary>FTB App</summary>
+                <ol data-i18n="join.s4.ftb_html">
+                  <li>Sur Windows, prends la version <em>Standalone</em>, pas <em>Overwolf</em>.</li>
+                  <li>Clique sur la loupe à gauche, puis sur le logo CurseForge en haut. Cherche <em>All the Mods 10 Lite</em> et clique sur l'icône de téléchargement du pack.</li>
+                  <li>Désactive <em>Use latest version</em>, choisis la version 1.1.0, puis <em>Install</em>.</li>
+                  <li>Mémoire : ouvre le pack, puis <em>Settings</em>, <em>RAM Allocation</em>.</li>
+                </ol>
+              </details>
+              <details>
+                <summary>Modrinth App</summary>
+                <ol data-i18n="join.s4.modrinth_html">
+                  <li>Installe d'abord le pack avec CurseForge, sur le même ordinateur. Mets aussi l'application Modrinth à jour.</li>
+                  <li>Dans Modrinth, clique sur <em>+</em>, puis sur <em>Importer une instance</em> (<em>Import instance</em>). Sous <em>Curseforge</em>, coche All the Mods 10 Lite et importe-le.</li>
+                  <li>Mémoire : <em>Paramètres d'instance</em> (<em>Instance settings</em>), <em>Java et mémoire</em>.</li>
+                </ol>
+              </details>
+            </div>
+            <p data-i18n="join.s4.after">Le premier démarrage prend plusieurs minutes. Plus tard, si ton launcher propose une nouvelle version du pack, attends que le serveur change aussi.</p>
           </div>
           <p data-when="wait" data-i18n="join.s4.wait" hidden>Le modpack n'est pas encore choisi.</p>
         </div>

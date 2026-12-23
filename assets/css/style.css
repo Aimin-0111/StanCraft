@@ -141,6 +141,12 @@ h1 { font-size: clamp(3.6rem, 8.6vw, 7rem); font-weight: 800; letter-spacing: -.
 .step a { display: inline-block; text-indent: 0; padding: 4px 0; font-weight: 500; }
 .step p > a:not(:only-child) { padding: 0; }
 .links a { padding: 8px 0 !important; }
+.launchers { margin: 10px 0 16px; border-top: 1px solid var(--line); }
+.launchers details { margin: 0; border-bottom: 1px solid var(--line); }
+.launchers summary { width: auto; padding: 10px 0; }
+.launchers ol { list-style: decimal; padding: 0 0 14px 1.4em; color: var(--mist); }
+.launchers li { max-width: 36em; text-wrap: pretty; }
+.launchers li + li { margin-top: 6px; }
 
 /* modpack, once there is one */
 .pack-name { font: 700 2rem/1.15 var(--title); }

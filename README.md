@@ -67,6 +67,8 @@ While `server.address` is empty, the site never shows an address and checks noth
 
 The site describes a CurseForge pack: its buttons and step 4 lead to the page of one exact version.
 
+Step 4 explains the installation for each launcher (`join.s4.` in `assets/js/i18n.js`, with the French copy in `index.html`). Only launchers that can install a CurseForge pack are listed. The Modrinth App can't, so its steps copy the pack from CurseForge. GDLauncher is left out: one mod it can't download stops the whole install, and nobody has tried this pack with it. If the new pack is on Modrinth, or a launcher renames its buttons, rewrite those steps.
+
 1. In `config.js`, update `modpack.version`, `released`, `loaderVersion` and `downloadUrl` (the page of that version's file on CurseForge). For another pack, also the name, `about` and `highlights`, and the `play.` and `help.` texts (see the end of this section). The pack's name, version and link are also written in `index.html` (step 4, Modpack and Help), for visitors without JavaScript: change them there too.
 2. If players have to do something, or if we changed something on the server, add an entry to `data/changelog.json` (with a comma between two entries):
 

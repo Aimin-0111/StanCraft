@@ -91,7 +91,7 @@ function renderText() {
   document.documentElement.lang = state.lang;
   document.title = t("page.title");
   const p = config.modpack;
-  const values = { channel: config.discord.whitelistChannel, pack: pick(p.name), version: p.version, memory: p.memory || 6, url: safeUrl(p.downloadUrl) || "#pack" };
+  const values = { channel: config.discord.whitelistChannel, pack: pick(p.name), version: p.version, memory: p.memory || 6, mb: (p.memory || 6) * 1024, url: safeUrl(p.downloadUrl) || "#pack" };
   const vars = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, escapeHtml(v)]));
   values.ask = ask(values.channel);
   vars.ask = ask(vars.channel && `<code>${vars.channel}</code>`);

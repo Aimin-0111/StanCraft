@@ -1,6 +1,6 @@
 # StanCraft
 
-Website for the StanCraft Minecraft server: live status, how to join, modpack and news. French and English, dark, works on phones.
+Website for the StanCraft Minecraft server: how to join, modpack and help, with an optional live status. French and English, dark, works on phones.
 
 Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve the folder as it is.
 
@@ -8,8 +8,9 @@ The first screen is a small block world drawn by the site itself. Its lights sho
 
 | Server | Scene |
 |---|---|
-| being prepared (no address yet) | one window lit in the cabin |
-| open | windows and campfire lit, plus **one lantern for each player online** (up to 8) |
+| being prepared (`open: false`) | one window lit in the cabin |
+| open, address kept on Discord (`open: true`) | windows and campfire lit |
+| open, with a public address | windows and campfire lit, plus **one lantern for each player online** (up to 8) |
 | off, or status unknown | everything dark |
 
 ## Run it locally
@@ -24,18 +25,17 @@ Then open <http://localhost:4174>.
 
 ### See every state
 
-The server doesn't exist yet, so there is a preview with made-up data. A yellow bar on the page says so and lets you switch.
+The page can be previewed in each state. `soon` and `open` show the real content, the others use made-up data. A yellow bar on the page says so and lets you switch.
 
 - <http://localhost:4174/?preview=online> (add `&players=5` to choose how many)
-- `?preview=empty`, `offline`, `unknown`, `pack` (a chosen modpack with mods and a changelog), `soon` (today's state)
-- `?server=play.wynncraft.com` checks a real server's status, to test the live part
+- `?preview=empty`, `offline`, `unknown`, `pack` (a chosen modpack with mods and a changelog), `soon` and `open` (before and after the opening, with the address kept on Discord)
+- `?server=play.wynncraft.com` checks a real server's status, to test the live part (local copy only)
 
 ## Where things are
 
 | File | What it holds |
 |---|---|
-| `config.js` | Server address, Discord link, modpack, tagline, accent colour |
-| `data/news.json` | News posts |
+| `config.js` | Server address, Discord link and channel, modpack, tagline, accent colour |
 | `data/changelog.json` | Modpack changelog, one entry per version |
 | `data/mods.json` | Mod list (generated, see below) |
 | `assets/js/i18n.js` | All other text on the page, in French and English |
@@ -53,66 +53,55 @@ Edit `config.js`. The page adapts on its own: each empty value `""` means "not d
 
 | Decision | Change | What happens |
 |---|---|---|
-| Discord link | `discord.invite` (and `whitelistChannel`) | Step 3 opens |
-| Modpack | `modpack.name`, `version`, `minecraft`, `loader`, `released`, `downloadUrl` | The Modpack section shows the pack, and step 4 opens |
-| Server address | `server.address`, e.g. `something.duckdns.org` | The live status starts, the copy button appears, and step 5 opens |
+| Where to ask for a place | `discord.whitelistChannel` | Step 3 opens |
+| Discord link (optional) | `discord.invite` | Step 3 also shows a link to join. Anyone who sees the site could use it |
+| Modpack | `modpack.name`, `version`, `minecraft`, `loader`, `loaderVersion`, `released`, `downloadUrl`, `memory` | The Modpack section shows the pack, and step 4 opens |
+| Opening day | `server.open: true` | The fire lights up, and step 5 opens and says to ask for the address on Discord |
+| Public address (we don't use it) | `server.address` | The live status starts, the copy button appears, and step 5 opens. Everyone can then see the address, which leads to a home connection |
 
-While the address ends in `.example`, the site says the server is being prepared and checks nothing. Add `:port` to the address only if the port isn't 25565.
+While `server.address` is empty, the site never shows an address and checks nothing. Add `:port` to the address only if the port isn't 25565.
 
 `site.accent` is the main colour (buttons, links, aurora). Pick a bright one, because the text on buttons is dark.
 
-## Add a news post
+## Change the modpack or its version
 
-Add an entry in `data/news.json`. Posts are sorted by date, and the 3 newest show first.
+The site describes a CurseForge pack: its buttons and step 4 lead to the page of one exact version.
 
-```json
-{
-  "date": "2027-01-10",
-  "title": { "fr": "Le serveur ouvre !", "en": "The server is open!" },
-  "body": {
-    "fr": "Premier paragraphe.\n\nDeuxième paragraphe avec du **gras** et un [lien](https://example.com).\n\n- une liste\n- de choses",
-    "en": "First paragraph.\n\nSecond paragraph with **bold** and a [link](https://example.com).\n\n- a list\n- of things"
-  }
-}
-```
-
-The body is simple Markdown: `\n\n` starts a new paragraph, lines starting with `- ` make a list, and `**bold**`, `*italic*`, `` `code` `` and `[text](https://...)` work. HTML shows as plain text.
-
-Watch the commas: every entry except the last one needs a `,` after its closing `}`.
-
-## Release a modpack version
-
-1. Export the pack from the Modrinth App (or Prism) as a `.mrpack`.
-2. Upload it (for example as a GitHub release) and put the link in `modpack.downloadUrl`.
-3. Update `modpack.version` and `modpack.released` in `config.js`.
-4. Add an entry to `data/changelog.json`:
+1. In `config.js`, update `modpack.version`, `released`, `loaderVersion` and `downloadUrl` (the page of that version's file on CurseForge). For another pack, also the name, `about` and `highlights`, and the `play.` and `help.` texts (see the end of this section). The pack's name, version and link are also written in `index.html` (step 4, Modpack and Help), for visitors without JavaScript: change them there too.
+2. If players have to do something, or if we changed something on the server, add an entry to `data/changelog.json` (with a comma between two entries):
 
    ```json
-   { "version": "1.1", "date": "2027-02-01", "changes": { "fr": ["Ajout de ..."], "en": ["Added ..."] } }
+   [
+     { "version": "1.1.1", "date": "2027-02-01", "changes": { "fr": ["Ajout de ..."], "en": ["Added ..."] } }
+   ]
    ```
-5. Update the mod list:
+3. Update the mod list from an installed copy of the pack (in the CurseForge app: the pack's `⋮` menu → Open Folder, then its `mods` folder):
 
    ```sh
-   python tools/build_mods.py path/to/the-pack.mrpack
+   python tools/build_mods.py "path/to/the/instance/mods" --server "path/to/the/server/mods"
    ```
 
-The script reads the pack's `modrinth.index.json`, asks the Modrinth API for each mod's name, description and page, and writes `data/mods.json`. The descriptions are in English. To add a French one, write a `"fr"` next to the `"en"`; the script keeps it the next time you run it. Mods that aren't on Modrinth aren't in the index, so add them by hand if you want them listed.
+The script reads the name, description and link that each mod carries, and writes `data/mods.json`. `--server` is optional: it marks the mods that only the server or only the players have. The descriptions are in English. To add a French one, write a `"fr"` next to the `"en"`; the script keeps it the next time you run it.
 
-`tools/sample.modrinth.index.json` is a made-up index to try the script without a real pack (use `--out somewhere-else.json`).
+It also accepts a Modrinth pack (`.mrpack`), and then asks the Modrinth API for the descriptions. `tools/sample.modrinth.index.json` is a made-up index to try that (use `--out somewhere-else.json`).
+
+The commands, limits and advice in the "In game" and "Help" sections are in `assets/js/i18n.js` (`play.` and `help.`), with the French copy in `index.html`. Check them when the server's settings or the pack change. Both sections are hidden while `modpack.name` is empty.
 
 ## How the live status works
 
-The visitor's browser asks a public service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails or takes more than 8 seconds. It checks when the page opens, then every 60 seconds while the tab is visible. Both services keep results for a minute or so, so a change can take a little time to appear.
+It only works with a public `server.address`, so it is off for now. The visitor's browser asks a public service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails or takes more than 8 seconds. It checks when the page opens, then every 60 seconds while the tab is visible. Both services keep results for a minute or so, so a change can take a little time to appear.
 
 ## Publishing
 
 In the GitHub repo: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
+After a push, browsers may keep the old files for about 10 minutes. To check right away, reload with Ctrl+F5.
+
 The address of `assets/share.png` is written in full in `index.html` (Discord needs that). Change it there if the site moves.
 
 Privacy:
-- No tracking, no forms, no cookies, and the fonts are in the repo. The language and the ticked steps are saved only in the visitor's browser. The status services see the visitor's IP address, like any site a browser contacts.
-- `noindex` asks search engines not to list the page. The server address will point to a home connection, so share the link on Discord rather than on public pages.
+- No tracking, no forms, no cookies, and the fonts are in the repo. The language and the ticked steps are saved only in the visitor's browser. With a public address, the status services would see the visitor's IP address, like any site a browser contacts.
+- `noindex` asks search engines not to list the page. The server address leads to a home connection, so it is given on Discord only and never written in this repo.
 - No real names on the site. Player names are Minecraft usernames, as reported by the server.
 
 ## Credits

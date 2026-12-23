@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StanCraft, serveur Minecraft</title>
-<meta name="description" content="Notre serveur Minecraft moddé : son statut en direct, comment rejoindre et le modpack.">
+<meta name="description" content="Notre serveur Minecraft moddé : comment rejoindre, le modpack et de l'aide.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a111c">
 <!-- Preview card when the link is shared on Discord. The image needs a full address. -->
 <meta property="og:title" content="StanCraft">
-<meta property="og:description" content="Notre serveur Minecraft moddé : statut en direct, comment rejoindre et modpack.">
+<meta property="og:description" content="Comment rejoindre, le modpack et de l'aide.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aimin-0111.github.io/StanCraft/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -39,7 +39,8 @@
   <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
     <a href="#join" data-i18n="nav.join">Rejoindre</a>
     <a href="#pack" data-i18n="nav.pack">Modpack</a>
-    <a href="#news" data-i18n="nav.news">Nouvelles</a>
+    <a href="#play" data-i18n="nav.play">En jeu</a>
+    <a href="#help" data-i18n="nav.help">Aide</a>
   </nav>
   <button class="lang" type="button" aria-label="Switch to English" data-i18n="lang.button" data-i18n-attr="aria-label:lang.label">EN</button>
 </header>
@@ -58,7 +59,7 @@
         <h2 id="status-h" data-status-title aria-live="polite">Le serveur est en préparation</h2>
         <div class="log" data-status-log>
           <p>Il n'est pas encore ouvert aux joueurs.</p>
-          <p>Son adresse s'affichera ici le jour de l'ouverture.</p>
+          <p>On donnera son adresse dans #minecraft sur Discord.</p>
         </div>
         <div class="address" data-address-row hidden>
           <code data-address></code>
@@ -70,15 +71,15 @@
         </div>
       </section>
 
-      <p class="caption" data-caption>Quand le serveur ouvrira, le feu s'allumera ici, avec une lanterne pour chaque joueur connecté.</p>
+      <p class="caption" data-caption>Quand le serveur ouvrira, le feu s'allumera ici.</p>
     </div>
   </section>
 
   <section class="section" id="join" aria-labelledby="join-h">
     <div class="side">
       <h2 id="join-h" data-i18n="join.title">Comment rejoindre</h2>
-      <p data-join-lead>Tu peux déjà faire 2 étapes sur 5. Les autres s'ouvriront ici quand le serveur sera prêt.</p>
-      <p class="quiet" data-join-progress aria-live="polite">Coche ce qui est fait pour allumer les lanternes. C'est gardé sur cet appareil seulement.</p>
+      <p data-join-lead>Tu peux déjà faire 4 étapes sur 5. Le reste s'ouvrira ici quand le serveur sera prêt.</p>
+      <p class="quiet" data-join-progress aria-live="polite">Coche les étapes terminées : chacune allume une lanterne. C'est gardé sur cet appareil seulement.</p>
     </div>
     <ol class="steps">
       <li class="step" data-step="1">
@@ -93,36 +94,37 @@
         <input type="checkbox" id="step2">
         <div class="step-body">
           <h3><label for="step2" data-i18n="join.s2.title">Installer un launcher</label></h3>
-          <p data-i18n="join.s2">C'est lui qui installera les mods à ta place. Prends Modrinth App si tu n'en as pas encore, ou garde Prism Launcher si tu le connais. Les deux sont gratuits. Connecte-toi avec le compte Microsoft qui possède le jeu.</p>
+          <p data-i18n="join.s2">C'est lui qui installera les mods à ta place. Le launcher officiel de Minecraft ne suffit pas : prends l'application CurseForge, ou garde Prism Launcher si tu l'as déjà. Les deux sont gratuits. Connecte-toi avec le compte Microsoft qui possède le jeu.</p>
           <p class="links">
-            <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a>
+            <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">CurseForge</a>
             <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener">Prism Launcher</a>
           </p>
         </div>
       </li>
-      <li class="step waiting" data-step="3">
-        <input type="checkbox" id="step3" disabled>
+      <li class="step" data-step="3">
+        <input type="checkbox" id="step3">
         <div class="step-body">
           <h3><label for="step3" data-i18n="join.s3.title">Demander ta place</label></h3>
-          <div data-when="open" hidden>
-            <p data-i18n="join.s3_html"></p>
-            <p><a data-discord target="_blank" rel="noopener" data-i18n="join.s3.link">Rejoindre le Discord</a></p>
+          <div data-when="open">
+            <p data-i18n="join.s3_html">Le serveur a une liste blanche : seuls les pseudos ajoutés peuvent entrer. Écris ton <strong>pseudo Java</strong> dans <code>#minecraft</code> sur le Discord du groupe, exactement comme en jeu. Un admin t'ajoute.</p>
+            <p data-discord-row hidden><a data-discord target="_blank" rel="noopener" data-i18n="join.s3.link">Rejoindre le Discord</a></p>
           </div>
-          <p data-when="wait" data-i18n="join.s3.wait_html">Le serveur aura une liste blanche. Tu donneras ton <strong>pseudo Java</strong> sur Discord et un admin t'ajoutera. Le lien Discord arrive ici.</p>
+          <p data-when="wait" data-i18n="join.s3.wait_html" hidden>Le serveur a une liste blanche. Tu donneras ton <strong>pseudo Java</strong> à un admin, qui t'ajoutera.</p>
         </div>
       </li>
-      <li class="step waiting" data-step="4">
-        <input type="checkbox" id="step4" disabled>
+      <li class="step" data-step="4">
+        <input type="checkbox" id="step4">
         <div class="step-body">
           <h3><label for="step4" data-i18n="join.s4.title">Installer le modpack</label></h3>
-          <div data-when="open" hidden>
-            <p data-i18n="join.s4_html"></p>
+          <div data-when="open">
+            <p data-i18n="join.s4_html">Il faut exactement la version <strong>1.1.0</strong>, la même que le serveur.</p>
             <ul>
-              <li data-i18n="join.s4.modrinth_html"></li>
-              <li data-i18n="join.s4.prism_html"></li>
+              <li data-i18n="join.s4.curseforge_html"><strong>CurseForge</strong> : ouvre <a href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-lite/files/8632969" target="_blank" rel="noopener">la page de la version 1.1.0</a> et clique sur <em>Install Via App</em>.</li>
+              <li data-i18n="join.s4.prism_html"><strong>Prism Launcher</strong> : <em>Add Instance</em>, puis <em>CurseForge</em>, cherche <em>All the Mods 10 Lite</em> et choisis la version 1.1.0. S'il te demande de télécharger quelques mods à la main, suis sa liste.</li>
             </ul>
+            <p data-i18n="join.s4.memory_html">Donne <strong>6 Go</strong> de mémoire au jeu (4 au minimum, 8 au maximum). C'est dans les réglages <em>Minecraft</em> de CurseForge, ou dans les réglages <em>Java</em> de Prism. Le premier démarrage prend plusieurs minutes.</p>
           </div>
-          <p data-when="wait" data-i18n="join.s4.wait">Le modpack n'est pas encore choisi.</p>
+          <p data-when="wait" data-i18n="join.s4.wait" hidden>Le modpack n'est pas encore choisi.</p>
         </div>
       </li>
       <li class="step waiting" data-step="5">
@@ -130,13 +132,14 @@
         <div class="step-body">
           <h3><label for="step5" data-i18n="join.s5.title">Ajouter le serveur</label></h3>
           <div data-when="open" hidden>
-            <p data-i18n="join.s5_html"></p>
-            <div class="address">
+            <p data-address-part="private" data-i18n="join.s5.private_html"></p>
+            <p data-address-part="public" data-i18n="join.s5_html" hidden></p>
+            <div class="address" data-address-part="public" hidden>
               <code data-address></code>
               <button class="btn btn-copy" type="button" data-copy><span data-i18n="copy">Copier l'adresse</span></button>
             </div>
           </div>
-          <p data-when="wait" data-i18n="join.s5.wait_html">Dans le jeu, ce sera <em>Multijoueur</em>, puis <em>Ajouter un serveur</em>. L'adresse arrive à l'ouverture.</p>
+          <p data-when="wait" data-i18n="join.s5.wait_html">Dans le jeu, ce sera <em>Multijoueur</em>, puis <em>Nouveau serveur</em> (<em>Ajouter</em> en français canadien). On donnera l'adresse dans <code>#minecraft</code> sur Discord, à l'ouverture.</p>
         </div>
       </li>
     </ol>
@@ -147,19 +150,69 @@
       <h2 id="pack-h" data-i18n="pack.title">Le modpack</h2>
     </div>
     <div data-pack>
-      <p class="big">Il n'est pas encore choisi.</p>
-      <p>On cherche quelque chose de léger, pour que le jeu reste fluide chez tout le monde.</p>
-      <p class="quiet">Une fois choisi, tu trouveras ici le téléchargement, les nouveautés de chaque version et la liste des mods.</p>
+      <p class="pack-name">All the Mods 10 Lite</p>
+      <p class="pack-meta">Version 1.1.0. Minecraft 1.21.1. NeoForge 21.1.247.</p>
+      <p><a href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-lite/files/8632969" target="_blank" rel="noopener">Voir la version 1.1.0 sur CurseForge</a></p>
     </div>
   </section>
 
-  <section class="section" id="news" aria-labelledby="news-h">
+  <section class="section" id="play" aria-labelledby="play-h">
     <div class="side">
-      <h2 id="news-h" data-i18n="news.title">Nouvelles</h2>
+      <h2 id="play-h" data-i18n="play.title">En jeu</h2>
+      <p data-i18n="play.lead">Les commandes se tapent dans le chat, touche T.</p>
     </div>
     <div>
-      <div class="news" data-news></div>
-      <button class="link" type="button" data-news-more hidden></button>
+      <h3 class="sub first" data-i18n="play.commands">Commandes utiles</h3>
+      <dl class="commands">
+        <div><dt><code>/sethome base</code></dt><dd data-i18n="play.c1">Enregistre l'endroit où tu es. Tu peux avoir 3 maisons, chacune avec son nom.</dd></div>
+        <div><dt><code>/home base</code></dt><dd data-i18n="play.c2">Te ramène à cette maison.</dd></div>
+        <div><dt><code>/spawn</code></dt><dd data-i18n="play.c3">Te ramène au point de départ.</dd></div>
+        <div><dt><code>/back</code></dt><dd data-i18n="play.c4">Te ramène là où tu étais avant une téléportation, ou là où tu es mort.</dd></div>
+        <div><dt><code>/rtp</code></dt><dd data-i18n="play.c5">T'envoie à un endroit au hasard, jusqu'à 25&nbsp;000 blocs du point de départ. Une fois toutes les 10 minutes.</dd></div>
+      </dl>
+      <h3 class="sub" data-i18n="play.know">Bon à savoir</h3>
+      <ul class="know">
+        <li data-i18n="play.k1">Les quêtes du pack expliquent par où commencer, mod par mod. Ouvre-les avec l'icône de livre dans ton inventaire.</li>
+        <li data-i18n="play.k2">Pour voyager, active les Waystones que tu trouves : tu peux ensuite te téléporter de l'une à l'autre, contre un peu d'expérience.</li>
+        <li data-i18n="play.k3">Quand tu meurs, tes objets t'attendent dans une tombe.</li>
+        <li data-i18n="play.k4">La nuit passe dès qu'un joueur sur trois dort.</li>
+        <li data-i18n="play.k5_html">La touche <kbd>M</kbd> ouvre la carte. L'icône <em>Claimed Chunks</em>, en haut à gauche, permet de réserver 25 chunks et d'en garder 9 actifs (Maj + clic), à partager avec ton équipe : tes machines y tournent même quand tu es loin, tant que quelqu'un de ton équipe est connecté.</li>
+        <li data-i18n="play.k6">On joue entre amis : les bases ne sont pas protégées, même dans un chunk réservé. Le serveur note qui casse, pose ou prend quoi.</li>
+        <li data-i18n="play.k7">Ramasse ce que tu jettes : au-delà de 1&nbsp;000 objets au sol, le serveur les efface tous, avec un avertissement 20 secondes avant.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="help" aria-labelledby="help-h">
+    <div class="side">
+      <h2 id="help-h" data-i18n="help.title">Ça ne marche pas ?</h2>
+      <p data-help-lead>Choisis ce que tu vois à l'écran. Si ça ne suffit pas, écris dans <code>#minecraft</code> avec une capture d'écran.</p>
+    </div>
+    <div class="answers">
+      <details>
+        <summary data-i18n="help.q1">« Vous n'êtes pas sur la liste blanche »</summary>
+        <p data-i18n="help.a1">Ton pseudo n'est pas encore ajouté, ou il est mal écrit. Renvoie-le exactement comme en jeu.</p>
+      </details>
+      <details>
+        <summary data-i18n="help.q2">Mods manquants, « incompatible » ou « mismatch »</summary>
+        <p data-i18n="help.a2">Vérifie que tu as bien la version 1.1.0 du pack et que tu n'as retiré aucun mod.</p>
+      </details>
+      <details>
+        <summary data-i18n="help.q3">« Session invalide » ou « Session non valide »</summary>
+        <p data-i18n="help.a3">Ferme le jeu et le launcher, puis relance les deux.</p>
+      </details>
+      <details>
+        <summary data-i18n="help.q4">« Délai expiré » ou « Délai de connexion expiré » en arrivant</summary>
+        <p data-i18n="help.a4">Réessaie une ou deux fois : le premier chargement est long. Ferme aussi les autres programmes.</p>
+      </details>
+      <details>
+        <summary data-i18n="help.q5">Le jeu rame</summary>
+        <p data-i18n="help.a5">Dans les options graphiques, mets la distance d'affichage (ou de rendu) à 6 au lieu de 8, et les graphismes sur « Rapides ». Ferme ton navigateur.</p>
+      </details>
+      <details>
+        <summary data-i18n="help.q6">Le jeu plante au démarrage</summary>
+        <p data-i18n="help.a6">Vérifie la mémoire donnée au jeu (étape 4) et mets à jour les pilotes de ta carte graphique.</p>
+      </details>
     </div>
   </section>
 </main>
@@ -170,6 +223,6 @@
 </footer>
 
 <div class="sr" aria-live="polite" data-announce></div>
-<noscript><p class="noscript">Active JavaScript pour voir le statut du serveur et les nouvelles. (Turn on JavaScript to see the server status and news.)</p></noscript>
+<noscript><p class="noscript">Active JavaScript pour voir la liste des mods. (Turn on JavaScript for English and the mod list.)</p></noscript>
 </body>
 </html>

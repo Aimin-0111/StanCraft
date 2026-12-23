@@ -1,10 +1,15 @@
-"""Build data/mods.json from a Modrinth modpack.
+"""Build data/mods.json from a modpack.
 
 Usage (from the StanCraft folder):
+    python tools/build_mods.py path/to/instance/mods [--server path/to/server/mods]
     python tools/build_mods.py path/to/StanCraft-0.2.0.mrpack
     python tools/build_mods.py path/to/modrinth.index.json
 
-What it does:
+With a folder of mods (a CurseForge or Prism instance), nothing is downloaded: the name, the
+description and the link come from the file each NeoForge mod carries. With --server, the mods that
+only one side has are marked. Shortened descriptions end with "...".
+
+With a Modrinth pack:
   1. Reads modrinth.index.json (directly, or from inside the .mrpack, which is a zip).
   2. Keeps the files under mods/ and finds each one's Modrinth project id in its download URL.
   3. Asks the Modrinth API for each project's name, one-line description and link.
@@ -18,6 +23,7 @@ import argparse
 import json
 import re
 import sys
+import tomllib
 import urllib.parse
 import urllib.request
 import zipfile
@@ -66,20 +72,93 @@ def nice_name(file_path: str) -> str:
     return stem.replace("-", " ").replace("_", " ").strip().title() or Path(file_path).name
 
 
+LINK_HOSTS = ("curseforge.com", "modrinth.com", "github.com")  # author sites come and go
+
+
+def short(text: str, limit: int = 140) -> str:
+    """The first sentences that fit, on one line."""
+    if len(text) > limit:  # keep what comes before a list or the credits
+        text = next((part for part in re.split(r"\n\s*[-*] |Credits:", text) if part.strip()), "")
+    text = " ".join(text.split()).removesuffix(":")
+    if len(text) <= limit:
+        return text
+    cut = max(text.rfind(end, 0, limit) for end in (". ", "! ", "? "))
+    return text[:cut + 1] if cut > 20 else text[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:") + "..."
+
+
+def good_link(url: str) -> str:
+    # The old CurseForge addresses now lead to its general Minecraft page.
+    url = re.sub(r"^https?://minecraft\.curseforge\.com/projects/", "https://www.curseforge.com/minecraft/mc-mods/", url or "")
+    match = re.match(r"https?://([^/]+)(/.+)", url)
+    host = match.group(1).lower().removeprefix("www.") if match else ""
+    return f"https://{match.group(1)}{match.group(2)}" if any(host == h or host.endswith("." + h) for h in LINK_HOSTS) else ""
+
+
+def read_folder(folder: Path) -> list[dict]:
+    """One entry per .jar, from its META-INF/neoforge.mods.toml."""
+    jars = sorted(folder.glob("*.jar"))
+    if not jars:
+        sys.exit(f"No .jar files in {folder}. Give the 'mods' folder itself. Nothing was changed.")
+    entries = []
+    for jar in jars:
+        mod = {}
+        try:
+            with zipfile.ZipFile(jar) as z:
+                mod = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8-sig"))["mods"][0]
+        except (KeyError, IndexError, UnicodeDecodeError, tomllib.TOMLDecodeError, zipfile.BadZipFile) as error:
+            print(f"{jar.name}: no readable description ({type(error).__name__})")
+        name, text = (mod.get("displayName") or nice_name(jar.name)).strip(), short(mod.get("description", ""))
+        entries.append({
+            "file": jar.name,
+            "id": mod.get("modId"),
+            "name": name,
+            "url": good_link(mod.get("displayURL", "")),
+            "categories": [],
+            "description": {"en": "" if text.casefold() == name.casefold() else text},
+        })
+    return entries
+
+
+def from_folders(player: Path, server: Path | None, old: dict) -> list[dict]:
+    mine = read_folder(player)
+    theirs = read_folder(server) if server else mine
+    names = {m["file"] for m in mine}, {m["file"] for m in theirs}
+    mods = mine + [m for m in theirs if m["file"] not in names[0]]
+    for m in mods:
+        file = m.pop("file")
+        m["side"] = "client" if file not in names[1] else "server" if file not in names[0] else "both"
+        french = old.get(m["id"] or m["name"], {}).get("description", {}).get("fr")
+        if french:
+            m["description"]["fr"] = french
+    return mods
+
+
+def write_list(out: Path, pack: dict | None, mods: list[dict], placeholder: bool) -> None:
+    mods.sort(key=lambda m: m["name"].casefold())
+    data = {"placeholder": placeholder, "generated": date.today().isoformat(), "pack": pack, "mods": mods}
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(mods)} mods to {out}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("pack", type=Path, help=".mrpack file or modrinth.index.json")
+    parser.add_argument("pack", type=Path, help="folder of mods, .mrpack file or modrinth.index.json")
+    parser.add_argument("--server", type=Path, help="with a folder: the server's mods folder")
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "mods.json")
     parser.add_argument("--placeholder", action="store_true", help="mark the list as an example on the site")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
 
-    index = read_index(args.pack)
     old = {}
     if args.out.exists():
         for mod in json.loads(args.out.read_text(encoding="utf-8")).get("mods", []):
             old[mod.get("id") or mod["name"]] = mod
 
+    if args.pack.is_dir():
+        write_list(args.out, None, from_folders(args.pack, args.server, old), args.placeholder)
+        return 0
+
+    index = read_index(args.pack)
     files = [f for f in index.get("files", []) if f["path"].startswith("mods/")]
     ids = []
     for f in files:
@@ -115,20 +194,13 @@ def main() -> int:
         entry["side"] = side_of(f.get("env"))
         mods.append(entry)
 
-    mods.sort(key=lambda m: m["name"].casefold())
     deps = index.get("dependencies", {})
     loader = next((k for k in ("neoforge", "forge", "fabric-loader", "quilt-loader") if k in deps), None)
-    out = {
-        "placeholder": args.placeholder,
-        "generated": date.today().isoformat(),
-        "pack": {"name": index.get("name"), "version": index.get("versionId"),
-                 "minecraft": deps.get("minecraft"), "loader": loader, "loaderVersion": deps.get(loader)},
-        "mods": mods,
-    }
-    args.out.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_list(args.out, {"name": index.get("name"), "version": index.get("versionId"),
+                          "minecraft": deps.get("minecraft"), "loader": loader, "loaderVersion": deps.get(loader)},
+               mods, args.placeholder)
 
     missing_fr = [m["name"] for m in mods if not m["description"].get("fr")]
-    print(f"Wrote {len(mods)} mods to {args.out}")
     print(f"Pack: {index.get('name')} {index.get('versionId')} · Minecraft {deps.get('minecraft')} · {loader} {deps.get(loader)}")
     print("  -> copy these into config.js (modpack) if they changed.")
     if missing_fr:

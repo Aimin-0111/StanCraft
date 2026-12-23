@@ -9,32 +9,32 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const params = new URLSearchParams(location.search);
 const state = {
   lang: document.documentElement.lang === "en" ? "en" : "fr",
-  status: { kind: "soon" },   // soon | checking | online | offline | unknown
+  status: { kind: "soon" },   // without an address: soon | open. With one: checking | online | offline | unknown
   checkedAt: null,
-  data: {},                   // news, mods, changelog (or an Error)
+  data: {},                   // mods, changelog (or an Error)
   query: "",
   allMods: false,
-  allNews: false,
   done: readDone(),           // ticked steps, e.g. ["1", "2"]
   preview: null,
 };
 let scene = null;
 
-// The address is a placeholder until the server opens. ?server=play.example.com checks another
-// server's status instead, to test the live part.
+// Without an address in config.js, the site says to ask for it on Discord. ?server=play.example.com checks
+// another server's status, to test the live part (local copy only).
 let address = "", statusAddress = "";
 function readAddress() {
   address = (config.server.address || "").trim();
   if (!validAddress(address) || /\.example(:\d+)?$/i.test(address)) address = "";
-  const other = params.get("server");
+  const other = ["localhost", "127.0.0.1"].includes(location.hostname) ? params.get("server") : null;
   statusAddress = other && validAddress(other) ? other.trim() : address;
 }
+const isOpen = () => !!address || config.server.open === true;   // can players join?
 
 // --- small helpers ---------------------------------------------------------
 
 // French puts a non-breaking space before : ; ! ? and inside « ».
 function typo(s) {
-  return state.lang === "fr" ? s.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : s;
+  return state.lang === "fr" ? s.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0") : s;
 }
 function t(key, vars = {}) {
   const s = STRINGS[state.lang][key] ?? STRINGS.fr[key] ?? key;
@@ -73,34 +73,36 @@ function safeUrl(url) {
 }
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// Tiny Markdown for news posts: paragraphs, "- " lists, **bold**, *italic*, `code`, [text](url).
-// The text is escaped first, so a post can't inject HTML.
-function markdown(src) {
-  const inline = (s) => escapeHtml(s)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|#)[^)\s]+)\)/g, (_, text, url) =>
-      `<a href="${url}"${url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${text}</a>`);
-  return src.trim().split(/\n\s*\n/).map((block) => {
-    const lines = block.split("\n");
-    return lines.every((l) => /^\s*[-*] /.test(l))
-      ? `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`
-      : `<p>${lines.map(inline).join("<br>")}</p>`;
-  }).join("");
-}
+// Tiny Markdown for the pack highlights: **bold**, *italic*, `code`, [text](url).
+// The text is escaped first, so it can't inject HTML.
+const inline = (s) => escapeHtml(s)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+  .replace(/\[([^\]]+)\]\(((?:https?:\/\/|#)[^)\s]+)\)/g, (_, text, url) =>
+    `<a href="${url}"${url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${text}</a>`);
+
+// "in #minecraft on Discord", or "in the group" while no channel is set.
+const ask = (channel) => (channel ? t("ask.channel", { channel }) : t("ask.group"));
 
 // --- text that only depends on the language and config ---------------------
 
 function renderText() {
   document.documentElement.lang = state.lang;
   document.title = t("page.title");
-  const vars = { channel: escapeHtml(config.discord.whitelistChannel || "#whitelist") };
+  const p = config.modpack;
+  const values = { channel: config.discord.whitelistChannel, pack: pick(p.name), version: p.version, memory: p.memory || 6, url: safeUrl(p.downloadUrl) || "#pack" };
+  const vars = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, escapeHtml(v)]));
+  values.ask = ask(values.channel);
+  vars.ask = ask(vars.channel && `<code>${vars.channel}</code>`);
   for (const node of $$("[data-i18n]")) {
     const key = node.dataset.i18n;
     if (key.endsWith("_html")) node.innerHTML = t(key, vars);   // our own strings from i18n.js only
-    else node.textContent = t(key);
+    else node.textContent = t(key, values);
   }
+  $("[data-help-lead]").innerHTML = values.channel ? t("help.lead_html", vars) : t("help.lead.nochannel");
+  // These two sections describe the chosen pack.
+  for (const id of ["play", "help"]) $(`#${id}`).hidden = $(`.nav [href="#${id}"]`).hidden = !p.name;
   for (const node of $$("[data-i18n-attr]")) {
     const [attr, key] = node.dataset.i18nAttr.split(":");
     node.setAttribute(attr, t(key));
@@ -115,7 +117,7 @@ function renderText() {
 
 async function refreshStatus() {
   if (state.preview) return;
-  if (!statusAddress) { state.status = { kind: "soon" }; renderStatus(); return; }
+  if (!statusAddress) return;
   const button = $("[data-refresh]");
   button.disabled = true;
   try {
@@ -130,11 +132,11 @@ async function refreshStatus() {
 }
 
 function renderStatus() {
-  const s = state.status, on = s.kind === "online";
+  const s = state.status, on = s.kind === "online", lit = on || s.kind === "open";
   const count = on ? s.players?.online ?? 0 : 0;
   const names = on ? s.players?.list || [] : [];
   $(".status").dataset.state = s.kind;
-  $(".top").classList.toggle("lit", on);
+  $(".top").classList.toggle("lit", lit);
 
   const title = !on ? t(`status.${s.kind}`) : count > 1 ? t("status.online.n", { n: count }) : t(`status.online.${count}`);
   const heading = $("[data-status-title]");
@@ -142,7 +144,9 @@ function renderStatus() {
 
   const lines = [];
   const say = (key, vars) => lines.push(el("p", { text: t(key, vars) }));
-  if (s.kind === "soon") { say("status.soon.1"); say("status.soon.2"); }
+  const where = { ask: ask(config.discord.whitelistChannel) };
+  if (s.kind === "soon") { say("status.soon.1"); say("status.soon.2", where); }
+  if (s.kind === "open") { say("status.open.1", where); say("status.open.2"); }
   if (s.kind === "offline") { say("status.offline.1", { address: statusAddress || address }); say("status.offline.2"); }
   if (s.kind === "unknown") { say("status.unknown.1"); say("status.unknown.2"); }
   if (on) {
@@ -163,11 +167,11 @@ function renderStatus() {
   $("[data-checked-row]").hidden = !state.checkedAt;
   if (state.checkedAt) $("[data-checked]").textContent = t(s.source ? "status.source" : "status.checked", { time: formatTime(state.checkedAt), source: s.source });
 
-  $("[data-hero-cta]").textContent = t(address ? "hero.join" : "hero.prepare");
-  $("[data-caption]").textContent = t(s.kind === "soon" ? "scene.soon" : "scene.live");
-  $("[data-scene]").setAttribute("aria-label", t(on ? "scene.alt.on" : s.kind === "soon" ? "scene.alt.soon" : "scene.alt.dark", { n: Math.min(count, MAX_LANTERNS) }));
+  $("[data-hero-cta]").textContent = t(isOpen() ? "hero.join" : "hero.prepare");
+  $("[data-caption]").textContent = t(s.kind === "soon" || s.kind === "open" ? `scene.${s.kind}` : "scene.live");
+  $("[data-scene]").setAttribute("aria-label", t(on ? "scene.alt.on" : s.kind === "soon" || s.kind === "open" ? `scene.alt.${s.kind}` : "scene.alt.dark", { n: Math.min(count, MAX_LANTERNS) }));
   // Before opening, one window is lit: someone is inside getting things ready.
-  scene?.set({ windows: on || s.kind === "soon" ? 1 : 0, fire: on ? 1 : 0, lanterns: count });
+  scene?.set({ windows: lit || s.kind === "soon" ? 1 : 0, fire: lit ? 1 : 0, lanterns: count });
 }
 
 // --- copy the address ------------------------------------------------------
@@ -206,7 +210,9 @@ function readDone() {
 
 function renderJoin() {
   const invite = safeUrl(config.discord.invite);
-  const open = { 1: true, 2: true, 3: !!invite, 4: !!(config.modpack.name && safeUrl(config.modpack.downloadUrl)), 5: !!address };
+  const open = { 1: true, 2: true, 3: !!config.discord.whitelistChannel, 4: !!(config.modpack.name && safeUrl(config.modpack.downloadUrl)), 5: isOpen() };
+  for (const part of $$("[data-address-part]")) part.hidden = (part.dataset.addressPart === "public") !== !!address;
+  $("[data-discord-row]").hidden = !invite;
   if (invite) $("[data-discord]").href = invite;
   const steps = $$(".step");
   for (const step of steps) {
@@ -239,7 +245,7 @@ function renderPack() {
       el("p", { class: "quiet", text: t("pack.none.2") }));
     return;
   }
-  const url = safeUrl(p.downloadUrl), modrinth = safeUrl(p.modrinthUrl);
+  const url = safeUrl(p.downloadUrl), highlights = [pick(p.highlights)].flat().filter(Boolean);
   const meta = [
     p.version && t("pack.version", { version: p.version }) + (p.released ? `, ${t("pack.released", { date: formatDay(p.released) })}` : ""),
     p.minecraft && `Minecraft ${p.minecraft}`,
@@ -248,9 +254,15 @@ function renderPack() {
   box.replaceChildren(...[
     el("p", { class: "pack-name", text: pick(p.name) }),
     meta && el("p", { class: "pack-meta", text: `${meta}.` }),
+    p.about && el("p", { text: pick(p.about) }),
+    highlights.length ? el("ul", { class: "highlights" }, ...highlights.map((h) => {
+      const li = el("li");
+      li.innerHTML = inline(h);
+      return li;
+    })) : null,
     el("div", { class: "pack-actions" },
-      url ? el("a", { class: "btn btn-main", href: url, text: t("pack.download") }) : el("p", { class: "quiet", text: t("pack.soon") }),
-      modrinth && el("a", { href: modrinth, target: "_blank", rel: "noopener", text: t("pack.modrinth") })),
+      url ? el("a", { class: "btn btn-main", href: url, target: "_blank", rel: "noopener", text: t("pack.download", { version: p.version }) }) : el("p", { class: "quiet", text: t("pack.soon") }),
+      url && el("a", { href: "#join", text: t("pack.how") })),
     url && el("p", { class: "quiet", text: t("pack.same") }),
     ...changelog(), ...modList(),
   ].filter(Boolean));
@@ -278,6 +290,7 @@ function modList() {
   const more = el("button", { class: "link", type: "button", "data-mods-all": true, text: t("mods.all", { n: data.mods.length }) });
   more.addEventListener("click", () => { state.allMods = true; showMods(); $(`.mods li:nth-child(13)`)?.focus(); });
   return [el("h3", { class: "sub", text: t("mods.title") }),
+    t("mods.note") ? el("p", { class: "quiet mods-note", text: t("mods.note") }) : null,
     el("div", { class: "search" }, input, el("span", { "data-mods-count": true, "aria-live": "polite" })),
     el("ul", { class: "mods" }), more];
 }
@@ -295,28 +308,8 @@ function showMods() {
     return el("li", { tabindex: "-1" },
       el("h4", {}, url ? el("a", { href: url, target: "_blank", rel: "noopener", text: m.name }) : m.name,
         m.side === "client" || m.side === "server" ? el("small", { text: t(`mods.side.${m.side}`) }) : null),
-      el("p", { text: pick(m.description) }));
+      el("p", { lang: m.description?.[state.lang] ? null : "en", text: pick(m.description) }));
   }) : [el("li", { class: "quiet", text: t("mods.none", { q: state.query.trim() }) })]));
-}
-
-// --- news ------------------------------------------------------------------
-
-function renderNews() {
-  const news = state.data.news, box = $("[data-news]"), more = $("[data-news-more]");
-  if (!news) return;
-  if (news instanceof Error || !news.length) {
-    box.replaceChildren(el("p", { class: "quiet", text: t(news instanceof Error ? "error.load" : "news.none") }));
-    more.hidden = true;
-    return;
-  }
-  const posts = newestFirst(news);
-  box.replaceChildren(...(state.allNews ? posts : posts.slice(0, 3)).map((p) => {
-    const body = el("div", { class: "prose" });
-    body.innerHTML = markdown(pick(p.body));
-    return el("article", { class: "post" }, el("h3", { text: pick(p.title) }), el("time", { datetime: p.date, text: formatDay(p.date) }), body);
-  }));
-  more.hidden = posts.length <= 3;
-  more.textContent = state.allNews ? t("news.less") : t("news.more", { n: posts.length });
 }
 
 // --- start -----------------------------------------------------------------
@@ -326,7 +319,6 @@ function renderAll() {
   renderStatus();
   renderJoin();
   renderPack();
-  renderNews();
 }
 
 async function loadJson(name) {
@@ -350,7 +342,7 @@ async function start() {
     document.body.append(previewBar(params.get("preview"), state.lang));
   }
   readAddress();
-  if (statusAddress && !state.preview) state.status = { kind: "checking" };
+  if (!state.preview?.status) state.status = { kind: statusAddress ? "checking" : isOpen() ? "open" : "soon" };
 
   $(".lang").addEventListener("click", () => {
     state.lang = state.lang === "fr" ? "en" : "fr";
@@ -360,7 +352,6 @@ async function start() {
   for (const b of $$("[data-copy]")) b.addEventListener("click", () => copyAddress(b));
   for (const s of $$(".step")) $("input", s).addEventListener("change", (e) => toggleStep(s.dataset.step, e.target.checked));
   $("[data-refresh]").addEventListener("click", refreshStatus);
-  $("[data-news-more]").addEventListener("click", () => { state.allNews = !state.allNews; renderNews(); });
   const stick = () => $(".top").classList.toggle("stuck", scrollY > 40);
   addEventListener("scroll", stick, { passive: true });
   stick();
@@ -374,10 +365,10 @@ async function start() {
   try { scene = createScene($("[data-scene]"), { accent: config.site?.accent, campY }); } catch (err) { console.error(err); }   // the page works without it
   renderAll();
 
-  for (const name of ["news", "mods", "changelog"]) {
+  for (const name of ["mods", "changelog"]) {
     loadJson(name).then((data) => {
       state.data[name] = state.preview?.data[name] ?? data;
-      if (name === "news") renderNews(); else renderPack();
+      renderPack();
     });
   }
 

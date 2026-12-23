@@ -4,31 +4,54 @@
 
 export default {
   server: {
-    // What players type in Minecraft. Add ":port" only if it isn't 25565, e.g. "name.duckdns.org:25566".
-    // While this ends in ".example" (or is empty), the site says the server is being prepared
-    // and doesn't check any status.
-    address: "stancraft.example",
-    // Where the live status comes from: "mcsrvstat" or "mcstatus". The other one is used if the first fails.
+    // On opening day, change false to true: the fire lights up and step 5 opens.
+    open: false,
+    // Stays empty: players get the address on Discord, because it leads to a home connection.
+    // If an address is written here, everyone can see it: the site shows it with a copy button and checks
+    // the live status. Add ":port" only if it isn't 25565.
+    address: "",
+    // Used only with an address. Where the live status comes from: "mcsrvstat" or "mcstatus". The other one is used if the first fails.
     statusApi: "mcsrvstat",
     refreshSeconds: 60,
   },
 
   discord: {
-    invite: "", // e.g. "https://discord.gg/abc123"
-    whitelistChannel: "#whitelist",
+    invite: "", // optional, e.g. "https://discord.gg/abc123". Anyone who sees the site could use it.
+    whitelistChannel: "#minecraft", // where players write their Java username (empty = step 3 stays closed)
   },
 
-  // Leave name empty until a modpack is chosen. Once it has a name, the site shows the pack,
-  // its changelog (data/changelog.json) and its mods (data/mods.json).
+  // Everyone needs exactly the server's version. Empty name = "not chosen yet".
+  // The mods are in data/mods.json, what we change on the server in data/changelog.json.
   modpack: {
-    name: "",
-    version: "",
-    minecraft: "",
-    loader: "", // e.g. "NeoForge"
-    loaderVersion: "",
-    released: "", // YYYY-MM-DD
-    downloadUrl: "", // link to the .mrpack file, e.g. a GitHub release asset
-    modrinthUrl: "", // optional: the pack's Modrinth page
+    name: "All the Mods 10 Lite",
+    version: "1.1.0",
+    minecraft: "1.21.1",
+    loader: "NeoForge",
+    loaderVersion: "21.1.247",
+    released: "2026-08-12", // YYYY-MM-DD
+    // The page of that exact version (its "Install Via App" button opens the CurseForge app).
+    downloadUrl: "https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-lite/files/8632969",
+    memory: 6, // GB to give the game
+    about: {
+      fr: "La version légère d'un très gros pack, avec des quêtes pour savoir par où commencer.",
+      en: "The light version of a very big pack, with quests that show you where to start.",
+    },
+    highlights: {
+      fr: [
+        "**Machines et énergie :** Mekanism, Powah, Industrial Foregoing, XyCraft",
+        "**Stockage :** Applied Energistics 2, Functional Storage, Sophisticated Backpacks",
+        "**Magie :** Iron's Spells, Occultism, Malum, Apotheosis",
+        "**Cuisine et ferme :** Farmer's Delight, Croptopia, Cooking for Blockheads",
+        "**Exploration :** Waystones, Repurposed Structures, Artifacts, Relics",
+      ],
+      en: [
+        "**Machines and power:** Mekanism, Powah, Industrial Foregoing, XyCraft",
+        "**Storage:** Applied Energistics 2, Functional Storage, Sophisticated Backpacks",
+        "**Magic:** Iron's Spells, Occultism, Malum, Apotheosis",
+        "**Cooking and farming:** Farmer's Delight, Croptopia, Cooking for Blockheads",
+        "**Exploration:** Waystones, Repurposed Structures, Artifacts, Relics",
+      ],
+    },
   },
 
   site: {

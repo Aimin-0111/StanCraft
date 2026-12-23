@@ -1,5 +1,2153 @@
 {
-  "generated": null,
-  "pack": null,
-  "mods": []
+  "placeholder": false,
+  "generated": "2026-12-22",
+  "pack": {
+    "name": "All the Mods 10 Lite",
+    "version": "1.1.0",
+    "minecraft": "1.21.1",
+    "loader": "neoforge",
+    "loaderVersion": "21.1.247"
+  },
+  "mods": [
+    {
+      "id": "advanced_ae",
+      "name": "Advanced AE",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "An AE2 addon that adds a lot of utilities and quality of life."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ae2jeiintegration",
+      "name": "AE2 JEI Integration",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": ""
+      },
+      "side": "both"
+    },
+    {
+      "id": "ae2wtlib",
+      "name": "AE2WTLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds Wireless versions of ae2 Terminals with infinite range capabilities."
+      },
+      "side": "both"
+    },
+    {
+      "id": "aeinfinitybooster",
+      "name": "AEInfinityBooster",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds Infinite Range Card and Dimension Card to AE2"
+      },
+      "side": "both"
+    },
+    {
+      "id": "alltheleaks",
+      "name": "All The Leaks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod fixes memory leaks when needed!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "allthewizardgear",
+      "name": "All the Wizard Gear",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Allthemodium compat for Iron's Spells 'n Spellbook late game gear"
+      },
+      "side": "both"
+    },
+    {
+      "id": "allthecompressed",
+      "name": "AllTheCompressed",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds 1-9x compressed versions of blocks, and recipes."
+      },
+      "side": "both"
+    },
+    {
+      "id": "allthemodium",
+      "name": "Allthemodium",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Allthemodium!. Brought to you by AllTheMods!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "alltheores",
+      "name": "AllTheOres",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Commonly found modded ores in one easy spot!. Brought to you by AllTheMods!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "allthetweaks",
+      "name": "AllTheTweaks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Tweaks for ATM Modpacks!. Brought to you by AllTheMods!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "almostunified",
+      "name": "AlmostUnified",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Unify all resources."
+      },
+      "side": "both"
+    },
+    {
+      "id": "apotheosis",
+      "name": "Apotheosis",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/apotheosis",
+      "categories": [],
+      "description": {
+        "en": "All things that should have been"
+      },
+      "side": "both"
+    },
+    {
+      "id": "apothic_attributes",
+      "name": "Apothic Attributes",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library mod providing Attributes and related things."
+      },
+      "side": "both"
+    },
+    {
+      "id": "apothic_enchanting",
+      "name": "Apothic Enchanting",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "The Enchanting Module of Apotheosis, overhauling major enchanting systems."
+      },
+      "side": "both"
+    },
+    {
+      "id": "apothic_spawners",
+      "name": "Apothic Spawners",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "The Spawner Module of Apotheosis, allowing for silk-touching and modification."
+      },
+      "side": "both"
+    },
+    {
+      "id": "appleskin",
+      "name": "AppleSkin",
+      "url": "https://github.com/squeek502/AppleSkin",
+      "categories": [],
+      "description": {
+        "en": "Adds various food-related HUD improvements"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ae2",
+      "name": "Applied Energistics 2",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A Mod about Matter, Energy and using them to conquer the world..."
+      },
+      "side": "both"
+    },
+    {
+      "id": "appmek",
+      "name": "Applied Mekanistics",
+      "url": "https://github.com/AppliedEnergistics/Applied-Mekanistics#readme",
+      "categories": [],
+      "description": {
+        "en": "Use Mekanism resources through your ME network"
+      },
+      "side": "both"
+    },
+    {
+      "id": "appflux",
+      "name": "AppliedFlux",
+      "url": "https://github.com/GlodBlock/ExtendedAE",
+      "categories": [],
+      "description": {
+        "en": "Store energy in cells!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "aquaculture",
+      "name": "Aquaculture 2",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/aquaculture",
+      "categories": [],
+      "description": {
+        "en": "Welcome to Aquaculture! An expansion of Minecraft's fishing system."
+      },
+      "side": "both"
+    },
+    {
+      "id": "architectury",
+      "name": "Architectury",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A intermediary api aimed to ease developing multiplatform mods."
+      },
+      "side": "both"
+    },
+    {
+      "id": "artifacts",
+      "name": "Artifacts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/artifacts",
+      "categories": [],
+      "description": {
+        "en": "Adds various new powerful uncraftable items to make exploration a bit more interesting"
+      },
+      "side": "both"
+    },
+    {
+      "id": "asynclocator",
+      "name": "AsyncLocator-Refined",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Changes the searching of features to be asynchronous to mitigate associated lag"
+      },
+      "side": "server"
+    },
+    {
+      "id": "atlas_api",
+      "name": "Atlas API",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Provides an API for generating atlases during game runtime, and helpers for loading custom item models using the dynamic atlas sprites"
+      },
+      "side": "both"
+    },
+    {
+      "id": "attributefix",
+      "name": "AttributeFix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/attributefix",
+      "categories": [],
+      "description": {
+        "en": "Extends the maximum attribute ranges to allow for higher values."
+      },
+      "side": "both"
+    },
+    {
+      "id": "bwncr",
+      "name": "Bad Wither No Cookie Reloaded",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bad-wither-no-cookie-reloaded",
+      "categories": [],
+      "description": {
+        "en": "Silence server level sounds making them local in the process."
+      },
+      "side": "both"
+    },
+    {
+      "id": "balm",
+      "name": "Balm",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Abstraction Layer (but not really) for Blay's multiplatform mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "bhc",
+      "name": "Baubley Heart Canisters",
+      "url": "https://www.curseforge.com/projects/282947",
+      "categories": [],
+      "description": {
+        "en": "Heart Canisters for Curios, enjoy! :D"
+      },
+      "side": "both"
+    },
+    {
+      "id": "betteradvancements",
+      "name": "Better Advancements",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/better-advancements",
+      "categories": [],
+      "description": {
+        "en": "Improvements to the advancements screen."
+      },
+      "side": "both"
+    },
+    {
+      "id": "bcc",
+      "name": "Better Compatibility Checker",
+      "url": "https://github.com/nanite/BetterCompatibilityChecker",
+      "categories": [],
+      "description": {
+        "en": "Modpack compatibility checker for servers"
+      },
+      "side": "both"
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bookshelf",
+      "categories": [],
+      "description": {
+        "en": "Bookshelf is a library mod that provides code, frameworks, and utilities for other mods."
+      },
+      "side": "both"
+    },
+    {
+      "id": "catjammies",
+      "name": "CatJammies",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "CatJam is the best"
+      },
+      "side": "both"
+    },
+    {
+      "id": "cleanswing",
+      "name": "Clean Swing",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Stop hitting Grass instead of Creepers"
+      },
+      "side": "both"
+    },
+    {
+      "id": "cloth_config",
+      "name": "Cloth Config v15 API",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "An API for config screens."
+      },
+      "side": "both"
+    },
+    {
+      "id": "clumps",
+      "name": "Clumps",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/clumps",
+      "categories": [],
+      "description": {
+        "en": "Clumps xp orbs together."
+      },
+      "side": "both"
+    },
+    {
+      "id": "cobweb",
+      "name": "Cobweb",
+      "url": "https://github.com/crystal-nest/cobweb/tree/1.21",
+      "categories": [],
+      "description": {
+        "en": "Crystal Nest API"
+      },
+      "side": "both"
+    },
+    {
+      "id": "codechickenlib",
+      "name": "CodeChicken Lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8",
+      "categories": [],
+      "description": {
+        "en": "CodeChickenLib is a library of systems to help make various aspects of minecraft modding easier."
+      },
+      "side": "both"
+    },
+    {
+      "id": "colorfulhearts",
+      "name": "Colorful Hearts",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A client side mod that replaces multiple vanilla heart rows with a single row using colored hearts"
+      },
+      "side": "both"
+    },
+    {
+      "id": "c2me",
+      "name": "Concurrent Chunk Management Engine",
+      "url": "https://github.com/RelativityMC/C2ME-neoforge",
+      "categories": [],
+      "description": {
+        "en": "A NeoForge mod designed to improve the chunk performance of Minecraft."
+      },
+      "side": "server"
+    },
+    {
+      "id": "configurable",
+      "name": "Configurable",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Config library that allows decentralised settings in a mod"
+      },
+      "side": "server"
+    },
+    {
+      "id": "configured",
+      "name": "Configured",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Creates a simple GUI config for every mod!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "connectivity",
+      "name": "Connectivity Mod",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Lightweight mod which solves connection and packet size issues"
+      },
+      "side": "both"
+    },
+    {
+      "id": "constructionstick",
+      "name": "Construction Sticks",
+      "url": "https://github.com/Mrbysco/ConstructionSticks",
+      "categories": [],
+      "description": {
+        "en": "Construction Sticks make building easier!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "controlling",
+      "name": "Controlling",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/controlling",
+      "categories": [],
+      "description": {
+        "en": "Adds the ability to search for keybinds using their name in the KeyBinding menu, this allows players to easily find a key binding in the..."
+      },
+      "side": "both"
+    },
+    {
+      "id": "cookingforblockheads",
+      "name": "Cooking for Blockheads",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds a cooking book and multiblock kitchens that only shows recipes you can make with what you currently have in your inventory."
+      },
+      "side": "both"
+    },
+    {
+      "id": "cosmeticarmorreworked",
+      "name": "CosmeticArmorReworked",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod allows you to wear two sets of armor, one for display, one for function. You can also hide armor for your skin."
+      },
+      "side": "both"
+    },
+    {
+      "id": "crafting_on_a_stick",
+      "name": "Crafting On A Stick",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick",
+      "categories": [],
+      "description": {
+        "en": "This mod adds multiple workbenches on a stick."
+      },
+      "side": "both"
+    },
+    {
+      "id": "craftingtweaks",
+      "name": "Crafting Tweaks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Allows you to rotate, balance or clear the crafting matrix by the press of a button, in any (supported) crafting window."
+      },
+      "side": "both"
+    },
+    {
+      "id": "crash_assistant",
+      "name": "Crash Assistant",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Shows a GUI after Minecraft crashes, immediately showing all affected logs, crash reports, or hs_err files."
+      },
+      "side": "both"
+    },
+    {
+      "id": "crashutilities",
+      "name": "Crash Utilities",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Mod for debugging and fixing Modded Minecraft Issues"
+      },
+      "side": "both"
+    },
+    {
+      "id": "croptopia",
+      "name": "Croptopia",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adding New Foods to the game!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "crystalix",
+      "name": "Crystalix",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds a bunch of colored glass blocks with special properties."
+      },
+      "side": "both"
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber Library",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library of shared code that all of my mods depend on."
+      },
+      "side": "both"
+    },
+    {
+      "id": "cupboard",
+      "name": "Cupboard mod",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Cupboard library for utilities and configs"
+      },
+      "side": "both"
+    },
+    {
+      "id": "curios",
+      "name": "Curios API",
+      "url": "https://github.com/TheIllusiveC4/Curios",
+      "categories": [],
+      "description": {
+        "en": "A flexible and expandable accessory/equipment API for users and developers."
+      },
+      "side": "both"
+    },
+    {
+      "id": "darkmodeeverywhere",
+      "name": "Dark Mode Everywhere",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A dark mode for every menu."
+      },
+      "side": "client"
+    },
+    {
+      "id": "defaultoptions",
+      "name": "Default Options",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A way for modpacks to ship a default (key) configuration without having to include an options.txt file."
+      },
+      "side": "both"
+    },
+    {
+      "id": "easy_villagers",
+      "name": "Easy Villagers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers",
+      "categories": [],
+      "description": {
+        "en": ""
+      },
+      "side": "both"
+    },
+    {
+      "id": "elevatorid",
+      "name": "ElevatorMod",
+      "url": "https://github.com/VsnGamer/ElevatorMod",
+      "categories": [],
+      "description": {
+        "en": "Simple port of the elevator from OpenBlocks to 1.8+"
+      },
+      "side": "both"
+    },
+    {
+      "id": "enchdesc",
+      "name": "EnchantmentDescriptions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions",
+      "categories": [],
+      "description": {
+        "en": "Adds descriptions of enchantment effects to their descriptions."
+      },
+      "side": "both"
+    },
+    {
+      "id": "enderstorage",
+      "name": "EnderStorage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8",
+      "categories": [],
+      "description": {
+        "en": "Stores your stuff in the END! Credits: Ecu - original idea, design, chest and pouch texture Rosethorns - tank model Soaryn - tank texture"
+      },
+      "side": "both"
+    },
+    {
+      "id": "epherolib",
+      "name": "EpheroLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Epherolib for all Epherical Mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "epitaphs",
+      "name": "Epitaphs",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A simple grave mod that does just that"
+      },
+      "side": "both"
+    },
+    {
+      "id": "euphoria_patcher",
+      "name": "Euphoria Patcher",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds the Euphoria Patches options to the Complementary shaders."
+      },
+      "side": "client"
+    },
+    {
+      "id": "explorerscompass",
+      "name": "Explorer's Compass",
+      "url": "https://github.com/MattCzyr/ExplorersCompass",
+      "categories": [],
+      "description": {
+        "en": "Search for and locate structures anywhere in the world."
+      },
+      "side": "both"
+    },
+    {
+      "id": "extendedcrafting",
+      "name": "Extended Crafting",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds some new ways to craft items, as well as extra crafting items and utilities."
+      },
+      "side": "both"
+    },
+    {
+      "id": "extendedae",
+      "name": "ExtendedAE",
+      "url": "https://github.com/GlodBlock/ExtendedAE",
+      "categories": [],
+      "description": {
+        "en": "Add some QoL extended contents for AE2"
+      },
+      "side": "both"
+    },
+    {
+      "id": "extremesoundmuffler",
+      "name": "Extreme Sound Muffler",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod allows you to muffle (almost) any sound selectively, allowing you to choose the volume of the sound you want between mute and 90%."
+      },
+      "side": "both"
+    },
+    {
+      "id": "farmersdelight",
+      "name": "Farmer's Delight",
+      "url": "https://github.com/vectorwing/FarmersDelight",
+      "categories": [],
+      "description": {
+        "en": "A cozy farming and cooking expansion for Minecraft!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "farmingforblockheads",
+      "name": "Farming for Blockheads",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds a seed market with a search bar and a scrolling grid and more farming utilities."
+      },
+      "side": "both"
+    },
+    {
+      "id": "farsight_view",
+      "name": "Farsight mod",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Simple efficient mod to yield higher view distances on client side, regardless of serverside settings"
+      },
+      "side": "both"
+    },
+    {
+      "id": "fastsuite",
+      "name": "Fast Suite",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Introduces multithreading to the json recipe system."
+      },
+      "side": "both"
+    },
+    {
+      "id": "fastbench",
+      "name": "Fast Workbench",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Speeding up crafting operations - massively."
+      },
+      "side": "both"
+    },
+    {
+      "id": "fastfurnace",
+      "name": "FastFurnace",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Furnacing things faster, performance-wise"
+      },
+      "side": "both"
+    },
+    {
+      "id": "fastleafdecay",
+      "name": "FastLeafDecay",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Increases leaves decay rate, so that you won't end up with a bunch of floating leaves."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ferritecore",
+      "name": "Ferrite Core",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Reduces memory usage."
+      },
+      "side": "both"
+    },
+    {
+      "id": "flowerpatch",
+      "name": "Flower Patch",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/flower-patch",
+      "categories": [],
+      "description": {
+        "en": "Allows you to combine multiple of the same flower similar to how you can have multiple sea pickles and candles in a block space."
+      },
+      "side": "both"
+    },
+    {
+      "id": "fluxnetworks",
+      "name": "Flux Networks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/flux-networks",
+      "categories": [],
+      "description": {
+        "en": "Wireless Energy Networks"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbchunks",
+      "name": "FTB Chunks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Claim chunks to protect your base from griefers!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbessentials",
+      "name": "FTB Essentials",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds many essential utility commands for servers"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbfiltersystem",
+      "name": "FTB Filter System",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system",
+      "categories": [],
+      "description": {
+        "en": "Smart and highly configurable item filtering system with useful GUI configuration"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbjeiextras",
+      "name": "FTB Jei Extras",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Stand in mod to add extra JEI support for mods that don't have it."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftblibrary",
+      "name": "FTB Library",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "FTB Library adds nothing."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbquests",
+      "name": "FTB Quests",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Lets you easily create and play with quests"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbquestslangsplitter",
+      "name": "FTB Quests Lang Splitter",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod splits the lang files of FTB Quests to better control versioning."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbranks",
+      "name": "FTB Ranks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A simple mod that lets you create ranks for players, similar to Discord roles, and manage permissions for them"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbteams",
+      "name": "FTB Teams",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "FTB Teams adds ability to create your own teams that can be used for quests etc."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbultimine",
+      "name": "FTB Ultimine",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Allows you to break multiple blocks at once"
+      },
+      "side": "both"
+    },
+    {
+      "id": "ftbxmodcompat",
+      "name": "FTB XMod Compat",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Provides cross-mod compatibilty/integration for all main FTB mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "fuelgoeshere",
+      "name": "Fuel Goes Here",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Fuel should go to the fuel slot first even when there's a smelting recipe for it."
+      },
+      "side": "both"
+    },
+    {
+      "id": "functionalstorage",
+      "name": "Functional Storage",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": ""
+      },
+      "side": "both"
+    },
+    {
+      "id": "fusion",
+      "name": "Fusion",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures",
+      "categories": [],
+      "description": {
+        "en": "Fusion allows resource packs to use additional texture and model types such as connected textures!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "gateways",
+      "name": "Gateways To Eternity",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds combat-based events which provide various rewards and challenges."
+      },
+      "side": "both"
+    },
+    {
+      "id": "geckolib",
+      "name": "GeckoLib 4",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent..."
+      },
+      "side": "both"
+    },
+    {
+      "id": "geore",
+      "name": "GeOre",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/geore",
+      "categories": [],
+      "description": {
+        "en": "This mod takes heavy inspiration of the vanilla amethyst geode feature and applies it to other valuables to."
+      },
+      "side": "both"
+    },
+    {
+      "id": "getittogetherdrops",
+      "name": "Get It Together, Drops!",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/get-it-together-drops",
+      "categories": [],
+      "description": {
+        "en": "Adds configuration options for defining how dropped items should combine."
+      },
+      "side": "both"
+    },
+    {
+      "id": "glodium",
+      "name": "Glodium",
+      "url": "https://github.com/GlodBlock/Glodium",
+      "categories": [],
+      "description": {
+        "en": "Codelib"
+      },
+      "side": "both"
+    },
+    {
+      "id": "grieflogger",
+      "name": "GriefLogger",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A mod that logs all player interactions with blocks and entities and stores them in a database."
+      },
+      "side": "server"
+    },
+    {
+      "id": "guideme",
+      "name": "GuideME",
+      "url": "https://github.com/AppliedEnergistics/GuideME/",
+      "categories": [],
+      "description": {
+        "en": "GuideME offers the foundation for your mods or modpacks guidebook."
+      },
+      "side": "both"
+    },
+    {
+      "id": "harvest_with_ease",
+      "name": "Harvest with ease",
+      "url": "https://github.com/crystal-nest/harvest-with-ease/tree/1.21",
+      "categories": [],
+      "description": {
+        "en": "Don't break crops, right click them!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "hellish_trials",
+      "name": "Hellish Trials",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Generates unique Trial Chambers in the Nether dimension!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "hostilenetworks",
+      "name": "Hostile Neural Networks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Defeating hostile entities - but in simulations!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "iceberg",
+      "name": "Iceberg",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library containing events, helpers, and utilities to make modding easier."
+      },
+      "side": "both"
+    },
+    {
+      "id": "immediatelyfast",
+      "name": "ImmediatelyFast",
+      "url": "https://github.com/RaphiMC/ImmediatelyFast",
+      "categories": [],
+      "description": {
+        "en": "Speed up and optimize immediate mode rendering in Minecraft"
+      },
+      "side": "both"
+    },
+    {
+      "id": "industrialforegoing",
+      "name": "Industrial Foregoing",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Automate Everything"
+      },
+      "side": "both"
+    },
+    {
+      "id": "inventoryessentials",
+      "name": "Inventory Essentials",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Basic inventory tweaks. Lightweight and compatible."
+      },
+      "side": "both"
+    },
+    {
+      "id": "invtweaks",
+      "name": "Inventory Tweaks Refoxed",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed",
+      "categories": [],
+      "description": {
+        "en": "Inventory Tweaks, but for modern versions of Minecraft."
+      },
+      "side": "both"
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Shaders, compatible with Sodium."
+      },
+      "side": "client"
+    },
+    {
+      "id": "ironfurnaces",
+      "name": "Iron Furnaces",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "IronFurnaces introduces a selection of metal furnaces, offering different tiers to fulfill your smelting needs effortlessly."
+      },
+      "side": "both"
+    },
+    {
+      "id": "ironjetpacks",
+      "name": "Iron Jetpacks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A fully customizable FE powered jetpacks mod!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "irons_jewelry",
+      "name": "Iron's Gems 'n Jewelry",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Iron's Gems 'n Jewelry adds a dynamic jewelcrafting system with supporting content and mechanics"
+      },
+      "side": "both"
+    },
+    {
+      "id": "irons_lib",
+      "name": "Iron's Lib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Provides common functionality and content for Iron431's mods."
+      },
+      "side": "both"
+    },
+    {
+      "id": "irons_spellbooks",
+      "name": "Iron's Spells 'n Spellbooks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks",
+      "categories": [],
+      "description": {
+        "en": "A magic mod for Minecraft returning to the classic RPG spellcasting fantasy."
+      },
+      "side": "both"
+    },
+    {
+      "id": "itemcollectors",
+      "name": "Item Collectors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/item-collectors",
+      "categories": [],
+      "description": {
+        "en": "Item Collectors adds Collectors which collect items in a specified range!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jade",
+      "categories": [],
+      "description": {
+        "en": "Minecraft mod shows what you are looking at. (Hwyla fork)"
+      },
+      "side": "both"
+    },
+    {
+      "id": "jadeaddons",
+      "name": "Jade Addons",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jade-addons",
+      "categories": [],
+      "description": {
+        "en": "Jade additional mod supports"
+      },
+      "side": "both"
+    },
+    {
+      "id": "jumpboat",
+      "name": "Jumpy Boats",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Makes it possible to jump a little while in a boat to transition from water to ground. See if you can find a boat."
+      },
+      "side": "both"
+    },
+    {
+      "id": "jearchaeology",
+      "name": "Just Enough Archaeology",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "JEI and EMI integration for the archaeology system and for sniffers added in 1.20"
+      },
+      "side": "both"
+    },
+    {
+      "id": "justenoughbreeding",
+      "name": "Just Enough Breeding",
+      "url": "https://github.com/Christofmeg/JustEnoughBreeding",
+      "categories": [],
+      "description": {
+        "en": "JEI/REI/EMI plugin that displays breeding information"
+      },
+      "side": "both"
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jei",
+      "categories": [],
+      "description": {
+        "en": "JEI is an item and recipe viewing mod for Minecraft, built from the ground up for stability and performance."
+      },
+      "side": "both"
+    },
+    {
+      "id": "jei_mekanism_multiblocks",
+      "name": "Just Enough Mekanism Multiblocks",
+      "url": "https://curseforge.com/minecraft/mc-mods/just-enough-mekanism-multiblocks",
+      "categories": [],
+      "description": {
+        "en": "Add JEI page for calculate mekanism multiblock cost"
+      },
+      "side": "both"
+    },
+    {
+      "id": "justenoughprofessions",
+      "name": "Just Enough Professions (JEP)",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep",
+      "categories": [],
+      "description": {
+        "en": "Adds info about professions to JEI"
+      },
+      "side": "both"
+    },
+    {
+      "id": "jeresources",
+      "name": "Just Enough Resources",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-enough-resources-jer",
+      "categories": [],
+      "description": {
+        "en": "Adds Resources and Mob Drops to JEI"
+      },
+      "side": "both"
+    },
+    {
+      "id": "keybindbundles",
+      "name": "KeyBind Bundles",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Bundle keybinds into radial menus"
+      },
+      "side": "both"
+    },
+    {
+      "id": "keybindspurger",
+      "name": "KeybindsPurger",
+      "url": "https://modrinth.com/mod/keybindspurger",
+      "categories": [],
+      "description": {
+        "en": "Unset all keybinds for a clean slate"
+      },
+      "side": "both"
+    },
+    {
+      "id": null,
+      "name": "Kotlinforforge",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": ""
+      },
+      "side": "both"
+    },
+    {
+      "id": "kubejs",
+      "name": "KubeJS",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Customize your modpack or server with JavaScript!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "kubejstweaks",
+      "name": "KubeJS Tweaks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod fixes some key KubeJS bugs that may not be fixed yet Also adds some new features/events."
+      },
+      "side": "both"
+    },
+    {
+      "id": "legendarytooltips",
+      "name": "Legendary Tooltips",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Gives rare items a fancy tooltip and adds additional tooltip configuration options."
+      },
+      "side": "both"
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game."
+      },
+      "side": "server"
+    },
+    {
+      "id": "lodestone",
+      "name": "Lodestone",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library containing various utilities."
+      },
+      "side": "both"
+    },
+    {
+      "id": "lootr",
+      "name": "Lootr",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lootr",
+      "categories": [],
+      "description": {
+        "en": "Generates unique loot for each player that opens a loot container."
+      },
+      "side": "both"
+    },
+    {
+      "id": "luminax",
+      "name": "Luminax",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Adds simple glowing blocks to the game."
+      },
+      "side": "both"
+    },
+    {
+      "id": "malum",
+      "name": "Malum",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A dark magic mod focused on soul and spirit magic."
+      },
+      "side": "both"
+    },
+    {
+      "id": "mcjtylib",
+      "name": "McJtyLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Base mod for all McJty mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "measurements",
+      "name": "Measurements",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/measurements",
+      "categories": [],
+      "description": {
+        "en": "Measure the distance between positions :)"
+      },
+      "side": "both"
+    },
+    {
+      "id": "megacells",
+      "name": "MEGA Cells",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "ME Greater Accumulation Cells - For when kilobytes just won't do."
+      },
+      "side": "both"
+    },
+    {
+      "id": "mekanism",
+      "name": "Mekanism",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Mekanism is a Minecraft add-on featuring high-tech machinery that can be used to create powerful tools, armor, and weapons."
+      },
+      "side": "both"
+    },
+    {
+      "id": "mekanismgenerators",
+      "name": "Mekanism: Generators",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Generators module for Mekanism"
+      },
+      "side": "both"
+    },
+    {
+      "id": "mekanismtools",
+      "name": "Mekanism: Tools",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Tools module for Mekanism"
+      },
+      "side": "both"
+    },
+    {
+      "id": "mob_grinding_utils",
+      "name": "Mob Grinding Utils",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A mod that adds a fun ways to farm mobs"
+      },
+      "side": "both"
+    },
+    {
+      "id": "modernfix",
+      "name": "ModernFix",
+      "url": "https://modrinth.com/mod/modernfix",
+      "categories": [],
+      "description": {
+        "en": "Egregious, yet effective performance improvements for modern Minecraft"
+      },
+      "side": "both"
+    },
+    {
+      "id": "modonomicon",
+      "name": "Modonomicon",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modonomicon",
+      "categories": [],
+      "description": {
+        "en": "Data-driven minecraft in-game documentation with progress visualization."
+      },
+      "side": "both"
+    },
+    {
+      "id": "modularrouters",
+      "name": "Modular Routers",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Modular Routers is a highly flexible mod for moving items/fluids/energy around the world in various ways."
+      },
+      "side": "both"
+    },
+    {
+      "id": "moredragoneggs",
+      "name": "More Dragon Eggs",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This mod makes it so a dragon egg spawns every time the dragon dies."
+      },
+      "side": "both"
+    },
+    {
+      "id": "moreoverlays",
+      "name": "More Overlays Updated",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Overlays that show light levels and chunk borders."
+      },
+      "side": "client"
+    },
+    {
+      "id": "mousetweaks",
+      "name": "Mouse Tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks",
+      "categories": [],
+      "description": {
+        "en": "A mod that enhances the inventory management by adding various additional functions to the usual mouse buttons."
+      },
+      "side": "both"
+    },
+    {
+      "id": "naturescompass",
+      "name": "Nature's Compass",
+      "url": "https://github.com/MattCzyr/NaturesCompass",
+      "categories": [],
+      "description": {
+        "en": "Search for a biome and get information about it."
+      },
+      "side": "both"
+    },
+    {
+      "id": "neo_auth",
+      "name": "NeoAuth",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/neoauth",
+      "categories": [],
+      "description": {
+        "en": "A Neoforge port of AuthMe"
+      },
+      "side": "both"
+    },
+    {
+      "id": "neruina",
+      "name": "Neruina",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "This is a mod that prevents ticking entity and ticking block entity / tile entity crashes from bricking worlds."
+      },
+      "side": "server"
+    },
+    {
+      "id": "netherportalfix",
+      "name": "NetherPortalFix",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Ensures correct destinations when travelling back and forth through Nether Portals in Multiplayer."
+      },
+      "side": "both"
+    },
+    {
+      "id": "nochatreports",
+      "name": "No Chat Reports",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/no-chat-reports",
+      "categories": [],
+      "description": {
+        "en": "Strips cryptographic signatures from player messages, making it impossible to track and associate them with your Mojang/Microsoft account..."
+      },
+      "side": "both"
+    },
+    {
+      "id": "noisium",
+      "name": "Noisium",
+      "url": "https://github.com/Steveplays28/noisium",
+      "categories": [],
+      "description": {
+        "en": "Optimises worldgen performance for a better gameplay experience."
+      },
+      "side": "server"
+    },
+    {
+      "id": "observable",
+      "name": "Observable",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "See what's lagging your world."
+      },
+      "side": "both"
+    },
+    {
+      "id": "occultism",
+      "name": "Occultism",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/occultism",
+      "categories": [],
+      "description": {
+        "en": "A magic mod inspired by the world of Jonathan Stroud's Bartimaeus."
+      },
+      "side": "both"
+    },
+    {
+      "id": "octolib",
+      "name": "OctoLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Collection of shared code for OctoStudios' mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "oreberriesreplanted",
+      "name": "Oreberries Replanted",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/oreberries-replanted",
+      "categories": [],
+      "description": {
+        "en": "Are you tired of your ores generating in rock? Do you want to grow your ore? Well, you no longer have to hope!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "overloadedarmorbar",
+      "name": "OverloadedArmorBar",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Enhanced armor bar rendering for armor levels above diamond"
+      },
+      "side": "both"
+    },
+    {
+      "id": "packmenu",
+      "name": "PackMenu",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A data-driven main menu mod!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "patchouli",
+      "name": "Patchouli",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Accessible, Data-Driven, Dependency-Free Documentation for Minecraft Modders and Pack Makers"
+      },
+      "side": "both"
+    },
+    {
+      "id": "placebo",
+      "name": "Placebo",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "1 (one) library boi"
+      },
+      "side": "both"
+    },
+    {
+      "id": "playeranimator",
+      "name": "Player Animator",
+      "url": "https://github.com/KosmX/minecraftPlayerAnimator",
+      "categories": [],
+      "description": {
+        "en": "A lightweight library to easily animate the player"
+      },
+      "side": "both"
+    },
+    {
+      "id": "polylib",
+      "name": "PolyLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "\"PolyLib,\" developed by CreeperHost Ltd., is a compact Minecraft library mod focused on providing a collection of helper classes."
+      },
+      "side": "both"
+    },
+    {
+      "id": "polymorph",
+      "name": "Polymorph",
+      "url": "https://github.com/illusivesoulworks/polymorph",
+      "categories": [],
+      "description": {
+        "en": "No more recipe conflicts! Adds an option to choose the crafting result if more than one is available."
+      },
+      "side": "both"
+    },
+    {
+      "id": "polyeng",
+      "name": "Polymorphic Energistics",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Polymorph support for Applied Energistics 2."
+      },
+      "side": "both"
+    },
+    {
+      "id": "potionsmaster",
+      "name": "PotionsMaster",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Potions Master"
+      },
+      "side": "both"
+    },
+    {
+      "id": "powah",
+      "name": "Powah",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected",
+      "categories": [],
+      "description": {
+        "en": "Various ways to generate, store and transmit FE power."
+      },
+      "side": "both"
+    },
+    {
+      "id": "prickle",
+      "name": "PrickleMC",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/prickle",
+      "categories": [],
+      "description": {
+        "en": "Bringing Prickle, the JSON based configuration file format to Minecraft."
+      },
+      "side": "both"
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library all about color! Provides lots of color-related functionality for dependent mods."
+      },
+      "side": "both"
+    },
+    {
+      "id": "pylons",
+      "name": "Pylons",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pylons",
+      "categories": [],
+      "description": {
+        "en": "Utility Pylons"
+      },
+      "side": "both"
+    },
+    {
+      "id": "rangedpumps",
+      "name": "Ranged Pumps",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Ranged Pumps is a simple mod that adds a pump that pumps liquids in a range"
+      },
+      "side": "both"
+    },
+    {
+      "id": "rechiseled",
+      "name": "Rechiseled",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled",
+      "categories": [],
+      "description": {
+        "en": "Rechiseled allows you to exchange between various decorative blocks!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "relics",
+      "name": "Relics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/relics-mod",
+      "categories": [],
+      "description": {
+        "en": "Just a mod about useful relics with unique mechanics ;)"
+      },
+      "side": "both"
+    },
+    {
+      "id": "reliquified_artifacts",
+      "name": "reliquified_artifacts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified_artifacts",
+      "categories": [],
+      "description": {
+        "en": "Compat addon between Relics and Artifacts"
+      },
+      "side": "both"
+    },
+    {
+      "id": "repeatable_trial_vaults",
+      "name": "Repeatable Trial Vaults",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Consume a key to be able to use another trial vault"
+      },
+      "side": "both"
+    },
+    {
+      "id": "repurposed_structures",
+      "name": "Repurposed Structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/repurposed-structures",
+      "categories": [],
+      "description": {
+        "en": "Taking existing vanilla structures and changing them up for extra variety!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "resourcefulconfig",
+      "name": "Resourcefulconfig",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library for creating config files for your mod across multiple platforms."
+      },
+      "side": "server"
+    },
+    {
+      "id": "rftoolsbase",
+      "name": "RFToolsBase",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "The base class for all RFTools tech mods (and XNet/Deep Resonance)"
+      },
+      "side": "both"
+    },
+    {
+      "id": "rftoolsbuilder",
+      "name": "RFToolsBuilder",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Everything related to the builder"
+      },
+      "side": "both"
+    },
+    {
+      "id": "rftoolsutility",
+      "name": "RFToolsUtility",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Generic RFTools utilities"
+      },
+      "side": "both"
+    },
+    {
+      "id": "rhino",
+      "name": "Rhino",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A fork of Mozilla's Rhino library, modified for use in mods"
+      },
+      "side": "both"
+    },
+    {
+      "id": "scalablelux",
+      "name": "ScalableLux",
+      "url": "https://github.com/RelativityMC/ScalableLux",
+      "categories": [],
+      "description": {
+        "en": "Rewrites the light engine to fix lighting performance and lighting errors"
+      },
+      "side": "server"
+    },
+    {
+      "id": "searchables",
+      "name": "Searchables",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/searchables",
+      "categories": [],
+      "description": {
+        "en": "A library mod to facilitate adding search bars with auto complete and search types."
+      },
+      "side": "both"
+    },
+    {
+      "id": "servercore",
+      "name": "ServerCore",
+      "url": "https://github.com/Wesley1808/ServerCore",
+      "categories": [],
+      "description": {
+        "en": "A NeoForge mod that aims to optimize the minecraft server."
+      },
+      "side": "both"
+    },
+    {
+      "id": "showcaseitem",
+      "name": "Showcase Item",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/showcase-item",
+      "categories": [],
+      "description": {
+        "en": "This mod allows to showcase items in the chat."
+      },
+      "side": "both"
+    },
+    {
+      "id": "shrink",
+      "name": "Shrink",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Honey I shrunk the children"
+      },
+      "side": "both"
+    },
+    {
+      "id": "simplebackups",
+      "name": "Simple Backups",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Makes automatic backups of single-player worlds."
+      },
+      "side": "client"
+    },
+    {
+      "id": "simplemagnets",
+      "name": "Simple Magnets",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/simple-magnets",
+      "categories": [],
+      "description": {
+        "en": "Simple Magnets adds Magnets that pickup items around the player!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "simplylight",
+      "name": "Simply Light",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Simple light, for a complicated world."
+      },
+      "side": "both"
+    },
+    {
+      "id": "smartbrainlib",
+      "name": "SmartBrainLib",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A library mod for smarter Brains and easier usage of the Brain system."
+      },
+      "side": "both"
+    },
+    {
+      "id": "smithingtemplateviewer",
+      "name": "SmithingTemplateViewer",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A viewer for smithing templates."
+      },
+      "side": "client"
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Makes the game run much faster."
+      },
+      "side": "client"
+    },
+    {
+      "id": "sophisticatedbackpacks",
+      "name": "Sophisticated Backpacks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks",
+      "categories": [],
+      "description": {
+        "en": "Fancy and functional backpacks."
+      },
+      "side": "both"
+    },
+    {
+      "id": "sophisticatedcore",
+      "name": "Sophisticated Core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core",
+      "categories": [],
+      "description": {
+        "en": "A library / shared functionality mod for Sophisticated Storage and Backpacks"
+      },
+      "side": "both"
+    },
+    {
+      "id": "sophisticatedstorage",
+      "name": "Sophisticated Storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
+      "categories": [],
+      "description": {
+        "en": "Fancy and functional storage containers."
+      },
+      "side": "both"
+    },
+    {
+      "id": "sophisticatedstorageinmotion",
+      "name": "Sophisticated Storage In Motion",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-in-motion",
+      "categories": [],
+      "description": {
+        "en": "Sophisticated Storage on moving entities."
+      },
+      "side": "both"
+    },
+    {
+      "id": "spark",
+      "name": "spark",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "spark is a performance profiling plugin/mod for Minecraft clients, servers and proxies."
+      },
+      "side": "both"
+    },
+    {
+      "id": "solcarrot",
+      "name": "Spice of Life: Carrot Edition",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A mod designed to encourage dietary variety!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "structure_layout_optimizer",
+      "name": "Structure Layout Optimizer",
+      "url": "https://www.curseforge.com/projects/1087831",
+      "categories": [],
+      "description": {
+        "en": "An attempt at optimizing jigsaw generation"
+      },
+      "side": "server"
+    },
+    {
+      "id": "supermartijn642configlib",
+      "name": "SuperMartijn642's Config Library",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib",
+      "categories": [],
+      "description": {
+        "en": "Config Lib makes dealing with config files just a bit easier."
+      },
+      "side": "both"
+    },
+    {
+      "id": "supermartijn642corelib",
+      "name": "SuperMartijn642's Core Lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib",
+      "categories": [],
+      "description": {
+        "en": "SuperMartijn642's Core Lib adds lots of basic implementations for guis that allow for similar code between Minecraft 1.12, 1.14, 1.15, and..."
+      },
+      "side": "both"
+    },
+    {
+      "id": "titanium",
+      "name": "Titanium",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "A Lib"
+      },
+      "side": "both"
+    },
+    {
+      "id": "toastcontrol",
+      "name": "Toast Control",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Blocking annoying popups since 1.12"
+      },
+      "side": "both"
+    },
+    {
+      "id": "toolbelt",
+      "name": "Tool Belt",
+      "url": "https://github.com/gigaherz/ToolBelt",
+      "categories": [],
+      "description": {
+        "en": "Declutter your inventory of tools"
+      },
+      "side": "both"
+    },
+    {
+      "id": "torchmaster",
+      "name": "Torchmaster",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Special lamp and torch which prevents mob spawning."
+      },
+      "side": "both"
+    },
+    {
+      "id": "trashcans",
+      "name": "Trash Cans",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/trash-cans",
+      "categories": [],
+      "description": {
+        "en": "Trash Cans adds Trash Cans which can be used to void items, liquids and energy!"
+      },
+      "side": "both"
+    },
+    {
+      "id": "utilitarian",
+      "name": "Utilitarian",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Various features and changes to the base game."
+      },
+      "side": "both"
+    },
+    {
+      "id": "waystones",
+      "name": "Waystones",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Teleport back to activated waystones. For Survival, Adventure or Servers."
+      },
+      "side": "both"
+    },
+    {
+      "id": "wstweaks",
+      "name": "Wither Skeleton Tweaks",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Turns all Skeletons in the Nether into Wither Skeletons, and adds Skull Fragments."
+      },
+      "side": "both"
+    },
+    {
+      "id": "wits",
+      "name": "Wits",
+      "url": "https://www.curseforge.com/projects/909375",
+      "categories": [],
+      "description": {
+        "en": "Use `wits` command to get registry name of all structures where you are standing."
+      },
+      "side": "both"
+    },
+    {
+      "id": "xycraft_core",
+      "name": "XyCraft Core",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Foundational component to XyCraft. Provides a majority of the backend as well as a Texture loader for Connected Textures for others to use."
+      },
+      "side": "both"
+    },
+    {
+      "id": "xycraft_machines",
+      "name": "XyCraft Machines",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Provides an assortment of machines, utilities and a unique power-net that was started over a decade ago."
+      },
+      "side": "both"
+    },
+    {
+      "id": "xycraft_world",
+      "name": "XyCraft World",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "World generation and aesthetic blocks for XyCraft"
+      },
+      "side": "both"
+    },
+    {
+      "id": "yeetusexperimentus",
+      "name": "Yeetus Experimentus",
+      "url": "",
+      "categories": [],
+      "description": {
+        "en": "Disables the Experimental Settings popup, which appears when you create or load world."
+      },
+      "side": "both"
+    }
+  ]
 }

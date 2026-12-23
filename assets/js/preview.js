@@ -1,12 +1,17 @@
 // Made-up data to see how the site looks in each state, before the real server exists.
 // Loaded only when the address has ?preview=..., and the page then shows a bar saying so.
-//   ?preview=soon | online | empty | offline | unknown | pack      (&players=5 with online)
+//   ?preview=soon | open | online | empty | offline | unknown | pack      (&players=5 with online)
 
-const STATES = ["soon", "online", "empty", "offline", "unknown", "pack"];
+const STATES = ["soon", "open", "online", "empty", "offline", "unknown", "pack"];
 
 export function applyPreview(name, params, config) {
   const kind = STATES.includes(name) ? name : "online";
-  if (kind === "soon") return { status: null, data: {} };
+  // The real content of config.js, before and after the opening, with the address kept on Discord.
+  if (kind === "soon" || kind === "open") {
+    config.server.address = "";
+    config.server.open = kind === "open";
+    return { status: null, data: {} };
+  }
 
   config.server.address = "exemple.stancraft.test";
   config.discord.invite = config.discord.invite || "#join";
@@ -20,7 +25,7 @@ export function applyPreview(name, params, config) {
 
   Object.assign(config.modpack, {
     name: "Modpack d'exemple", version: "1.1", minecraft: "1.2.3", loader: "Loader", loaderVersion: "",
-    released: "2026-01-15", downloadUrl: "#pack", modrinthUrl: "",
+    released: "2026-01-15", downloadUrl: "#pack", about: "", highlights: null,
   });
   const mod = (i) => ({
     name: `Mod d'exemple ${i}`, url: "", side: i % 7 === 0 ? "server" : i % 5 === 0 ? "client" : "both",
@@ -43,7 +48,8 @@ export function previewBar(current, lang) {
   bar.className = "preview-bar";
   bar.setAttribute("aria-label", lang === "en" ? "Preview" : "Aperçu");
   const text = document.createElement("span");
-  text.textContent = lang === "en" ? "Preview with made-up data" : "Aperçu avec des données inventées";
+  const real = current === "soon" || current === "open";
+  text.textContent = lang === "en" ? `Preview${real ? "" : " with made-up data"}` : `Aperçu${real ? "" : " avec des données inventées"}`;
   bar.append(text);
   for (const s of STATES) {
     const a = document.createElement("a");

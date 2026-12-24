@@ -1,6 +1,7 @@
 import config from "../../config.js";
 import { STRINGS } from "./i18n.js";
 import { fetchStatus, renderMotd, validAddress } from "./status.js";
+import { fetchFeed, statusFromFeed, renderHistory } from "./history.js";
 import { createScene, MAX_LANTERNS } from "./scene.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -11,6 +12,7 @@ const state = {
   lang: document.documentElement.lang === "en" ? "en" : "fr",
   status: { kind: "soon" },   // without an address: soon | open. With one: checking | online | offline | unknown
   checkedAt: null,
+  feed: null,                 // the status history, or an Error
   data: {},                   // mods, changelog (or an Error)
   query: "",
   allMods: false,
@@ -21,11 +23,14 @@ let scene = null;
 
 // Without an address in config.js, the site says to ask for it on Discord. ?server=play.example.com checks
 // another server's status, to test the live part (local copy only).
-let address = "", statusAddress = "";
+// In the same way, ?feed=file.json tries another status history.
+let address = "", statusAddress = "", feedUrl = null;
 function readAddress() {
   address = (config.server.address || "").trim();
   if (!validAddress(address) || /\.example(:\d+)?$/i.test(address)) address = "";
-  const other = ["localhost", "127.0.0.1"].includes(location.hostname) ? params.get("server") : null;
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const other = local ? params.get("server") : null;
+  feedUrl = safeUrl((local && params.get("feed")) || config.server.statusFeed);
   statusAddress = other && validAddress(other) ? other.trim() : address;
 }
 const isOpen = () => !!address || config.server.open === true;   // can players join?
@@ -34,7 +39,7 @@ const isOpen = () => !!address || config.server.open === true;   // can players 
 
 // French puts a non-breaking space before : ; ! ? and inside « ».
 function typo(s) {
-  return state.lang === "fr" ? s.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0") : s;
+  return state.lang === "fr" ? s.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0") : s.replace(/([ap]\.m\.)\./g, "$1");   // no second full stop after "a.m."
 }
 function t(key, vars = {}) {
   const s = STRINGS[state.lang][key] ?? STRINGS.fr[key] ?? key;
@@ -131,11 +136,44 @@ async function refreshStatus() {
   setTimeout(() => { button.disabled = false; }, 4000);
 }
 
+async function refreshFeed() {
+  try {
+    state.feed = await fetchFeed(feedUrl);
+  } catch (err) {
+    console.warn(err);
+    if (!state.feed) state.feed = err;            // keep the last good one, it says when it dates from
+  }
+  useFeed();
+}
+
+function useFeed() {
+  const ok = state.feed && !(state.feed instanceof Error);
+  if (!statusAddress && isOpen()) {
+    state.status = ok ? statusFromFeed(state.feed) : { kind: "open" };
+    state.checkedAt = ok ? new Date(state.feed.checked * 1000) : null;
+    renderStatus();
+  }
+  showHistory();
+}
+
+function showHistory() {
+  const ok = state.feed && !(state.feed instanceof Error), box = $("[data-history]");
+  $("#history").hidden = !state.feed;
+  for (const a of $$("[data-history-link]")) a.hidden = !ok;
+  if (ok) renderHistory(box, state.feed, { t, el, locale });
+  else if (state.feed) box.replaceChildren(el("p", { class: "quiet", text: t("history.error") }));
+}
+
+// "11:40", or "Dec 22, 22:56" when it isn't today.
+const formatMoment = (date) => (date.toDateString() === new Date().toDateString() ? formatTime(date)
+  : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(date));
+
 function renderStatus() {
   const s = state.status, on = s.kind === "online", lit = on || s.kind === "open";
   const count = on ? s.players?.online ?? 0 : 0;
   const names = on ? s.players?.list || [] : [];
   $(".status").dataset.state = s.kind;
+  $(".status").dataset.light = s.light || { online: "good", open: "good", soon: "plan", offline: "alarm" }[s.kind] || "none";
   $(".top").classList.toggle("lit", lit);
 
   const title = !on ? t(`status.${s.kind}`) : count > 1 ? t("status.online.n", { n: count }) : t(`status.online.${count}`);
@@ -147,13 +185,17 @@ function renderStatus() {
   const where = { ask: ask(config.discord.whitelistChannel) };
   if (s.kind === "soon") { say("status.soon.1"); say("status.soon.2", where); }
   if (s.kind === "open") { say("status.open.1", where); say("status.open.2"); }
-  if (s.kind === "offline") { say("status.offline.1", { address: statusAddress || address }); say("status.offline.2"); }
+  if (s.kind === "offline" && s.feed) {
+    if (s.cause) say("status.why", { cause: t(`cause.${s.cause}`), time: formatMoment(new Date((s.since || state.feed.checked) * 1000)) });
+    say("status.offline.2");
+  } else if (s.kind === "offline") { say("status.offline.1", { address: statusAddress || address }); say("status.offline.2"); }
   if (s.kind === "unknown") { say("status.unknown.1"); say("status.unknown.2"); }
   if (on) {
     if (names.length) {
       const shown = names.slice(0, 12).join(", "), more = count - Math.min(12, names.length);
       say("status.who", { names: more > 0 ? t("status.who.more", { names: shown, n: more }) : shown });
     } else if (!count) say("status.nobody");
+    if (s.feed && !address) say("status.open.1", where);
     if (s.version) say("status.version", { version: s.version });
     if (s.motd?.some((l) => l.trim())) {
       const motd = el("span");
@@ -165,7 +207,8 @@ function renderStatus() {
 
   $("[data-address-row]").hidden = !address;
   $("[data-checked-row]").hidden = !state.checkedAt;
-  if (state.checkedAt) $("[data-checked]").textContent = t(s.source ? "status.source" : "status.checked", { time: formatTime(state.checkedAt), source: s.source });
+  $("[data-refresh]").hidden = !statusAddress && !state.preview?.status;
+  if (state.checkedAt) $("[data-checked]").textContent = t(s.source ? "status.source" : "status.checked", { time: formatMoment(state.checkedAt), source: s.source });
 
   $("[data-hero-cta]").textContent = t(isOpen() ? "hero.join" : "hero.prepare");
   $("[data-caption]").textContent = t(s.kind === "soon" || s.kind === "open" ? `scene.${s.kind}` : "scene.live");
@@ -319,6 +362,7 @@ function renderAll() {
   renderStatus();
   renderJoin();
   renderPack();
+  showHistory();
 }
 
 async function loadJson(name) {
@@ -332,6 +376,8 @@ async function loadJson(name) {
   }
 }
 
+const useFeedIfAny = () => { if (state.feed) useFeed(); };
+
 async function start() {
   if (/^#[0-9a-f]{6}$/i.test(config.site?.accent || "")) document.documentElement.style.setProperty("--accent", config.site.accent);
 
@@ -339,6 +385,7 @@ async function start() {
     const { applyPreview, previewBar } = await import("./preview.js");
     state.preview = applyPreview(params.get("preview"), params, config);
     if (state.preview.status) state.status = state.preview.status;
+    if (state.preview.feed) state.feed = state.preview.feed;
     document.body.append(previewBar(params.get("preview"), state.lang));
   }
   readAddress();
@@ -364,6 +411,7 @@ async function start() {
   fit();
   try { scene = createScene($("[data-scene]"), { accent: config.site?.accent, campY }); } catch (err) { console.error(err); }   // the page works without it
   renderAll();
+  document.documentElement.classList.remove("swap");
 
   for (const name of ["mods", "changelog"]) {
     loadJson(name).then((data) => {
@@ -372,13 +420,18 @@ async function start() {
     });
   }
 
-  if (!statusAddress || state.preview) return;
-  refreshStatus();
+  if (state.preview) return useFeedIfAny();
   const every = Math.max(30, Number(config.server.refreshSeconds) || 60) * 1000;
-  setInterval(() => { if (!document.hidden) refreshStatus(); }, every);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && state.checkedAt && Date.now() - state.checkedAt > every) refreshStatus();
-  });
+  let lastLook = 0;
+  const look = () => {
+    if (document.hidden || Date.now() - lastLook < every - 1000) return;
+    lastLook = Date.now();
+    if (statusAddress) refreshStatus();
+    if (feedUrl) refreshFeed();
+  };
+  look();
+  setInterval(look, every);
+  document.addEventListener("visibilitychange", look);
 }
 
 start();

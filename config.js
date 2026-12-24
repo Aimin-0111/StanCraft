@@ -10,6 +10,9 @@ export default {
     // If an address is written here, everyone can see it: the site shows it with a copy button and checks
     // the live status. Add ":port" only if it isn't 25565.
     address: "",
+    // The status history, published by the server's computer without the address or any player name (see the README).
+    // Empty = no history: the site only says what "open" says.
+    statusFeed: "https://raw.githubusercontent.com/Aimin-0111/stancraft-status/main/status.json",
     // Used only with an address. Where the live status comes from: "mcsrvstat" or "mcstatus". The other one is used if the first fails.
     statusApi: "mcsrvstat",
     refreshSeconds: 60,

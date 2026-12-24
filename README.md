@@ -1,6 +1,6 @@
 # StanCraft
 
-Website for the StanCraft Minecraft server: how to join, modpack and help, with an optional live status. French and English, dark, works on phones.
+Website for the StanCraft Minecraft server: how to join, modpack and help, with the server's status and its history. French and English (the visitor's browser decides, and a button switches), dark, works on phones.
 
 Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve the folder as it is.
 
@@ -10,7 +10,7 @@ The first screen is a small block world drawn by the site itself. Its lights sho
 |---|---|
 | being prepared (`open: false`) | one window lit in the cabin |
 | open, address kept on Discord (`open: true`) | windows and campfire lit |
-| open, with a public address | windows and campfire lit, plus **one lantern for each player online** (up to 8) |
+| open, with the status history or a public address | windows and campfire lit, plus **one lantern for each player online** (up to 8) |
 | off, or status unknown | everything dark |
 
 ## Run it locally
@@ -28,8 +28,9 @@ Then open <http://localhost:4174>.
 The page can be previewed in each state. `soon` and `open` show the real content, the others use made-up data. A yellow bar on the page says so and lets you switch.
 
 - <http://localhost:4174/?preview=online> (add `&players=5` to choose how many)
+- `?preview=live`, `closed` and `silent` show the real content with a made-up status history
 - `?preview=empty`, `offline`, `unknown`, `pack` (a chosen modpack with mods and a changelog), `soon` and `open` (before and after the opening, with the address kept on Discord)
-- `?server=play.wynncraft.com` checks a real server's status, to test the live part (local copy only)
+- `?server=play.wynncraft.com` checks a real server's status, to test the live part (local copy only), and `?feed=file.json` reads another status history
 
 ## Where things are
 
@@ -40,7 +41,8 @@ The page can be previewed in each state. `soon` and `open` show the real content
 | `data/mods.json` | Mod list (generated, see below) |
 | `assets/js/i18n.js` | All other text on the page, in French and English |
 | `assets/js/scene.js` | The night scene |
-| `assets/js/status.js` | The live status |
+| `assets/js/status.js` | The live status, with a public address |
+| `assets/js/history.js` | The status history: one bar per day and the log |
 | `assets/js/preview.js` | The made-up data for `?preview=` |
 | `assets/share.png` | The picture Discord shows when someone posts the link |
 | `tools/build_mods.py` | Builds `data/mods.json` from the modpack |
@@ -57,9 +59,10 @@ Edit `config.js`. The page adapts on its own: each empty value `""` means "not d
 | Discord link (optional) | `discord.invite` | Step 3 also shows a link to join. Anyone who sees the site could use it |
 | Modpack | `modpack.name`, `version`, `minecraft`, `loader`, `loaderVersion`, `released`, `downloadUrl`, `memory` | The Modpack section shows the pack, and step 4 opens |
 | Opening day | `server.open: true` | The fire lights up, and step 5 opens and says to ask for the address on Discord |
+| Status history | `server.statusFeed` | The top panel follows the real server, and the "Server status" section appears |
 | Public address (we don't use it) | `server.address` | The live status starts, the copy button appears, and step 5 opens. Everyone can then see the address, which leads to a home connection |
 
-While `server.address` is empty, the site never shows an address and checks nothing. Add `:port` to the address only if the port isn't 25565.
+While `server.address` is empty, the site never shows an address. Add `:port` to the address only if the port isn't 25565.
 
 `site.accent` is the main colour (buttons, links, aurora). Pick a bright one, because the text on buttons is dark.
 
@@ -89,9 +92,18 @@ It also accepts a Modrinth pack (`.mrpack`), and then asks the Modrinth API for 
 
 The commands, limits and advice in the "In game" and "Help" sections are in `assets/js/i18n.js` (`play.` and `help.`), with the French copy in `index.html`. Check them when the server's settings or the pack change. Both sections are hidden while `modpack.name` is empty.
 
-## How the live status works
+## How the status history works
 
-It only works with a public `server.address`, so it is off for now. The visitor's browser asks a public service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails or takes more than 8 seconds. It checks when the page opens, then every 60 seconds while the tab is visible. Both services keep results for a minute or so, so a change can take a little time to appear.
+The server's own computer checks the Minecraft server every minute: does it answer, is the internet up, does the address lead to it. When something is wrong, it finds the reason in the server's log. Every 5 minutes, or as soon as something changes, it publishes one small JSON file in a separate public repo, and `server.statusFeed` is the address of that file. The page reads it when it opens, then every 60 seconds while the tab is visible. GitHub keeps files for 5 minutes, so the page can be about 10 minutes late.
+
+- The file has times, player counts and cause codes only: no address, no player names, no free text. `history.js` ignores anything it doesn't know.
+- Planned stops (backup, restart, stopped by an admin, computer turned off) are kept apart from outages (crash, frozen, internet, address, sudden shutdown).
+- No news for 20 minutes means the computer is off or cut off. The page says so, and the gap is explained in the log when the computer is back.
+- If the file can't be read, the page only says what `server.open` says.
+
+## How the live status works with a public address
+
+It only works with a public `server.address`, so it is off. The visitor's browser asks a public service about the server: [mcsrvstat.us](https://api.mcsrvstat.us) first, then [mcstatus.io](https://mcstatus.io) if the first one fails or takes more than 8 seconds. It checks when the page opens, then every 60 seconds while the tab is visible. Both services keep results for a minute or so, so a change can take a little time to appear.
 
 ## Publishing
 

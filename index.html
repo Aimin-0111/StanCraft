@@ -20,11 +20,23 @@
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
-  try { if (localStorage.getItem("stancraft-lang") === "en") document.documentElement.lang = "en"; } catch (e) {}
+  // The language chosen with the button, else the first one in the browser's list that the site has, else French.
+  (function (html, lang) {
+    try { lang = localStorage.getItem("stancraft-lang"); } catch (e) {}
+    if (lang !== "fr" && lang !== "en") {
+      lang = [].concat(navigator.languages || [], navigator.language || []).map(function (l) { return l.slice(0, 2).toLowerCase(); })
+        .filter(function (l) { return l === "fr" || l === "en"; })[0];
+    }
+    if (lang !== "en") return;
+    html.lang = "en";
+    html.classList.add("swap");      // hides the French text until the English one is in place
+    setTimeout(function () { html.classList.remove("swap"); }, 2500);
+  })(document.documentElement);
 </script>
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="assets/js/i18n.js">
 <link rel="modulepreload" href="assets/js/status.js">
+<link rel="modulepreload" href="assets/js/history.js">
 <link rel="modulepreload" href="assets/js/scene.js">
 <script type="module" src="assets/js/app.js"></script>
 </head>
@@ -41,6 +53,7 @@
     <a href="#pack" data-i18n="nav.pack">Modpack</a>
     <a href="#play" data-i18n="nav.play">En jeu</a>
     <a href="#help" data-i18n="nav.help">Aide</a>
+    <a class="wide" href="#history" data-i18n="nav.history" data-history-link hidden>État</a>
   </nav>
   <button class="lang" type="button" aria-label="Switch to English" data-i18n="lang.button" data-i18n-attr="aria-label:lang.label">EN</button>
 </header>
@@ -55,7 +68,7 @@
         <a class="btn btn-main" href="#join" data-hero-cta>Préparer mon jeu</a>
       </div>
 
-      <section class="status" data-state="soon" aria-labelledby="status-h">
+      <section class="status" data-state="soon" data-light="plan" aria-labelledby="status-h">
         <h2 id="status-h" data-status-title aria-live="polite">Le serveur est en préparation</h2>
         <div class="log" data-status-log>
           <p>Il n'est pas encore ouvert aux joueurs.</p>
@@ -68,6 +81,7 @@
         <div class="checked" data-checked-row hidden>
           <span data-checked></span>
           <button class="link" type="button" data-refresh data-i18n="status.refresh">Vérifier</button>
+          <a href="#history" data-i18n="status.history" data-history-link hidden>Voir l'historique</a>
         </div>
       </section>
 
@@ -261,6 +275,14 @@
         <p data-i18n="help.a6">Vérifie la mémoire donnée au jeu (étape 4) et mets à jour les pilotes de ta carte graphique.</p>
       </details>
     </div>
+  </section>
+
+  <section class="section" id="history" aria-labelledby="history-h" hidden>
+    <div class="side">
+      <h2 id="history-h" data-i18n="history.title">État du serveur</h2>
+      <p data-i18n="history.lead">Le serveur est vérifié chaque minute. Cette page reçoit le résultat avec 5 à 10 minutes de retard.</p>
+    </div>
+    <div class="history" data-history></div>
   </section>
 </main>
 

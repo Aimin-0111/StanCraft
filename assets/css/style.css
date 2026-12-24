@@ -1,5 +1,6 @@
 /* StanCraft: a night outside. Dark blue sky, snow-white text.
-   Green (the aurora) is for things you can press. Amber (the lanterns) is for things that are on or done. */
+   Green (the aurora) is for things you can press. Amber (the lanterns) is for things that are on or done.
+   The server's state has its own colours: green = open, yellow = planned stop, red = outage, grey = unknown. */
 
 @font-face { font-family: "Bricolage"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("../fonts/figtree.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
@@ -13,6 +14,9 @@
   --accent: #34d399;         /* replaced by config.js */
   --accent-ink: #04150e;
   --lamp: #ffb95e;
+  --good: #3fcf6e;
+  --plan: #f7cf3d;
+  --alarm: #ff5c50;
   --title: "Bricolage", "Arial Narrow", system-ui, sans-serif;
   --body: "Figtree", system-ui, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
@@ -36,6 +40,7 @@ em { font-style: normal; font-weight: 600; color: var(--snow); }
 strong { font-weight: 600; color: var(--snow); }
 code, kbd { font: .92em var(--mono); color: var(--snow); }
 kbd { background: var(--line); padding: .05em .45em; border-radius: 3px; }
+.swap body { visibility: hidden; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 2px; }
 #main:focus { outline: none; }
 .quiet { color: var(--mist); }
@@ -93,8 +98,13 @@ h1 { font-size: clamp(3.6rem, 8.6vw, 7rem); font-weight: 800; letter-spacing: -.
 .tagline { max-width: 26em; text-wrap: balance; margin: 20px 0 26px; font-size: 1.1875rem; line-height: 1.5; text-shadow: 0 0 12px var(--night); }
 
 .status { grid-row: 2; padding: 20px 22px; background: rgb(7 12 21 / .93); border-top: 4px solid var(--line); border-radius: 3px; }
-.status:is([data-state="online"], [data-state="open"]) { border-color: var(--lamp); }
+.status { --light: var(--mist); border-color: var(--light); }
+.status[data-light="good"], .now[data-now="open"] { --light: var(--good); }
+.status[data-light="plan"], .now[data-now="planned"] { --light: var(--plan); }
+.status[data-light="alarm"], .now[data-now="outage"] { --light: var(--alarm); }
 .status h2 { font-size: 1.5rem; font-weight: 700; }
+.status h2::before, .now span::before, .legend span::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--light); }
+.status h2::before, .now span::before { margin-right: .5em; }
 .log { margin-top: 10px; font: .9375rem/1.65 var(--mono); color: var(--mist); overflow-wrap: anywhere; }
 .log div { display: inline; margin-right: .6em; }
 .address { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
@@ -185,6 +195,28 @@ details .release { margin: 6px 0 18px; }
 .answers summary { width: auto; padding: 14px 0; font-size: 1.0625rem; }
 .answers p { color: var(--mist); padding: 0 0 18px; }
 
+/* status history: one bar per day, green for the share of the day the server was open */
+.now { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin: 8px 0 14px; font-size: 1.125rem; }
+.now { --light: var(--mist); }
+.now span { color: var(--light); font-weight: 600; }
+.bars { display: flex; height: 64px; cursor: crosshair; touch-action: pan-y; }
+.bars i {
+  flex: 1; margin: 0 clamp(1px, .2vw, 2px); border-radius: 1px;
+  background: linear-gradient(to top, var(--good) var(--up, 0%), var(--plan) var(--up, 0%) calc(100% - var(--bad, 0%)), var(--alarm) calc(100% - var(--bad, 0%)));
+}
+.bars i.none { background: #14202f; }
+.bars i.on { box-shadow: 0 -4px 0 var(--night), 0 -7px 0 var(--snow); }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-bottom: 16px; color: var(--mist); font-size: .9375rem; }
+.legend span::before { margin-right: .5em; }
+.scale { display: flex; justify-content: space-between; margin: 8px 0 10px; color: var(--mist); font-size: .9375rem; }
+.history p + p { margin-top: 8px; }
+.day { color: var(--mist); }
+.events { display: grid; }
+.events li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.events small { margin-left: .4em; color: var(--plan); font-size: .9375rem; }
+.events .bad small { color: var(--alarm); }
+.when { color: var(--mist); }
+
 .foot { margin-top: clamp(64px, 9vw, 120px); padding: 28px var(--edge) 44px; border-top: 1px solid var(--line); color: var(--mist); font-size: .9375rem; }
 .noscript { padding: 24px var(--edge); color: var(--lamp); }
 
@@ -206,6 +238,7 @@ details .release { margin: 6px 0 18px; }
   #join .side { position: static; }
 }
 @media (max-width: 720px) {
+  .nav .wide { display: none; }
   .top { gap: 16px; }
   .nav { gap: 16px; }
 }
@@ -216,6 +249,7 @@ details .release { margin: 6px 0 18px; }
   .step { gap: 12px; }
   .btn-main, .address .btn { width: 100%; }
   .commands div { grid-template-columns: 1fr; }
+  .day { min-height: 4.8em; }                                    /* the text below doesn't jump from one day to the next */
 }
 @media (max-width: 379px) { .top { gap: 4px; } .nav { gap: 13px; font-size: .9rem; } }
 @media (max-width: 339px) { .nav { gap: 9px; font-size: .84rem; } }

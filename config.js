@@ -5,7 +5,7 @@
 export default {
   server: {
     // On opening day, change false to true: the fire lights up and step 5 opens.
-    open: false,
+    open: true,
     // Stays empty: players get the address on Discord, because it leads to a home connection.
     // If an address is written here, everyone can see it: the site shows it with a copy button and checks
     // the live status. Add ":port" only if it isn't 25565.
